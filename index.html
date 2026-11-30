@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
     <!-- Preload hero image -->
-    <link rel="preload" as="image" href="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2" imagesrcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=2 640w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2 1024w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=3" imagesrcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=3 512w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=3 800w" imagesizes="100vw" fetchpriority="high">
 
     <!-- Open Graph Tags -->
     <meta property="og:locale" content="en_IN">
@@ -82,7 +82,7 @@
     ['pointerdown', 'keydown', 'scroll'].forEach(function(ev) {
       window.addEventListener(ev, loadGtag, { once: true, passive: true });
     });
-    window.addEventListener('load', function() { setTimeout(loadGtag, 2000); }, { once: true });
+    window.addEventListener('load', function() { setTimeout(loadGtag, 4000); }, { once: true });
   })();
 </script>
 <script defer src="/js/analytics.js"></script>
@@ -239,11 +239,11 @@
 
 
             <div class="slide active relative">
-                <img src="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2"
-                    srcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=2 640w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2 1024w"
+                <img src="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=3"
+                    srcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=3 512w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=3 800w"
                     sizes="100vw"
                     alt="Tatvam Overseas Inc Stainless Steel Warehouse Mumbai"
-                    width="1024" height="1024"
+                    width="800" height="800"
                     fetchpriority="high" decoding="sync"
                     class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-slate-900/40"></div>
