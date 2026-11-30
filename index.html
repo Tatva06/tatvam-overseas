@@ -1454,12 +1454,7 @@
     <script defer src="/js/grade-wizard.js"></script>
     <script defer src="/js/script.js"></script>
     <script>
-        // Initialize AOS after scripts load
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof AOS !== 'undefined') AOS.init({ duration: 700, offset: 40, once: true });
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-            // Exit intent removed — dark pattern
-        });
+        // AOS and Lucide icons are initialized once in /js/script.js
 
         // Toggle extra export countries
         function toggleMoreCountries() {

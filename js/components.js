@@ -774,7 +774,7 @@ function renderMobileStickyBar() {
 
     // Get product context
     const h1El = document.querySelector('h1');
-    const productName = h1El ? h1El.innerText.trim().replace(/\s+/g, ' ') : 'Stainless Steel Inquiry';
+    const productName = h1El ? h1El.textContent.trim().replace(/\s+/g, ' ') : 'Stainless Steel Inquiry';
 
     // Get contextual WhatsApp link
     let waUrl = 'https://wa.me/919930301181?text=' + encodeURIComponent('Hello Tatvam Overseas, I am inquiring about ' + productName);

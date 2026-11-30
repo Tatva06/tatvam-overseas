@@ -130,10 +130,7 @@ function getProductImage(product) {
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-    if (typeof AOS !== 'undefined') AOS.init({ duration: 800, offset: 50, once: true });
     highlightActiveNav();
-
 
     // Hero Slider
     const slides = document.querySelectorAll('.slide');
@@ -157,9 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBlog(homeBlogGrid, blogs.slice(0, 3));
     }
 
-    initChatWidget();
-    initNewsletterInterceptor();
-    initSmartSearch();
+    // Yield non-critical UI initialization to avoid long main-thread tasks during LCP
+    setTimeout(() => {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        if (typeof AOS !== 'undefined') AOS.init({ duration: 700, offset: 40, once: true });
+        initChatWidget();
+        initNewsletterInterceptor();
+        initSmartSearch();
+    }, 50);
 });
 
 // 3. NAVIGATION HIGHLIGHTING
