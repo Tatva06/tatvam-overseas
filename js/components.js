@@ -525,14 +525,14 @@ function renderFooter() {
                         </h3>
                         <p class="text-sm text-slate-500">Get weekly LME nickel rates, steel price trends, and new stock alerts delivered to your inbox.</p>
                     </div>
-                    <form id="newsletter-form" class="flex flex-col sm:flex-row w-full lg:w-1/2 gap-3">
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row w-full lg:w-1/2 gap-3" data-clarity-mask="True">
                         <input type="hidden" name="access_key" value="e65ddd09-27a6-4380-aef9-4f4465c4449f">
                         <input type="hidden" name="subject" value="Newsletter Subscription - Tatvam Overseas Inc">
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
-                        <input type="email" name="email" placeholder="Enter your work email address" required
-                                class="flex-1 bg-slate-800 text-white px-5 py-3 rounded-lg outline-none border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/50 text-sm transition-all"
+                        <input type="email" name="email" placeholder="Enter your work email address" required autocomplete="email" data-clarity-mask="True"
+                                class="flex-1 bg-slate-800 text-white px-5 py-3 rounded-lg outline-none border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/50 text-base md:text-sm transition-all"
                                 aria-label="Email address for newsletter">
-                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-xl whitespace-nowrap">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-xl whitespace-nowrap min-h-[44px]">
                             Subscribe Now
                         </button>
                     </form>
@@ -703,10 +703,208 @@ function renderFooter() {
     if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
+// ============================================================================
+// MICROSOFT CLARITY (Lazy-loaded after interaction / idle; privacy masked)
+// ============================================================================
+const TODO_CLARITY_ID = ''; // TODO(owner): Provide Microsoft Clarity Project ID here (e.g., 'abc123xyz')
+
+function initClarity() {
+    const pathname = window.location.pathname.toLowerCase();
+    // Exclude /admin, /404, /embed/*
+    if (pathname.includes('/admin') || pathname.includes('/404') || pathname.includes('/embed')) {
+        return;
+    }
+
+    if (!TODO_CLARITY_ID || TODO_CLARITY_ID.trim() === '') {
+        // Project ID empty: Clarity structure ready but does not load until ID is set by owner
+        return;
+    }
+
+    let clarityLoaded = false;
+    function loadClarity() {
+        if (clarityLoaded) return;
+        clarityLoaded = true;
+
+        ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(evt => {
+            window.removeEventListener(evt, loadClarity);
+        });
+
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", TODO_CLARITY_ID.trim());
+    }
+
+    // Load on first interaction or after load + 3.5s idle timeout
+    ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, loadClarity, { once: true, passive: true });
+    });
+
+    if (document.readyState === 'complete') {
+        setTimeout(loadClarity, 3500);
+    } else {
+        window.addEventListener('load', () => setTimeout(loadClarity, 3500));
+    }
+}
+
+// ============================================================================
+// MOBILE BOTTOM STICKY CONTACT BAR (SXO Conversion Bar)
+// ============================================================================
+function renderMobileStickyBar() {
+    const pathname = window.location.pathname.toLowerCase();
+    // Exclude /admin, /404, /embed/* and /contact
+    if (pathname.includes('/admin') || pathname.includes('/404') || pathname.includes('/embed') || pathname === '/contact' || pathname === '/contact.html') {
+        return;
+    }
+
+    if (document.getElementById('toi-mobile-bar')) return;
+
+    // Get product context
+    const h1El = document.querySelector('h1');
+    const productName = h1El ? h1El.innerText.trim().replace(/\s+/g, ' ') : 'Stainless Steel Inquiry';
+
+    // Get contextual WhatsApp link
+    let waUrl = 'https://wa.me/919930301181?text=' + encodeURIComponent('Hello Tatvam Overseas, I am inquiring about ' + productName);
+    const existingWa = document.querySelector('a[href*="wa.me/919930301181?text="]');
+    if (existingWa && existingWa.href) {
+        waUrl = existingWa.href;
+    }
+
+    // Inject CSS for sticky bar, bottom body padding, smooth anchor scroll-margin, and mobile input font-size
+    if (!document.getElementById('toi-mobile-ux-styles')) {
+        const style = document.createElement('style');
+        style.id = 'toi-mobile-ux-styles';
+        style.textContent = `
+            html, body {
+                overflow-x: hidden;
+            }
+            /* Anchor scroll offset for sticky header */
+            h1[id], h2[id], h3[id], h4[id], section[id], div[id] {
+                scroll-margin-top: 110px;
+            }
+            @media (max-width: 767px) {
+                h1[id], h2[id], h3[id], h4[id], section[id], div[id] {
+                    scroll-margin-top: 130px;
+                }
+                /* Mobile body bottom padding so footer is never obscured */
+                body.has-mobile-contact-bar {
+                    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+                }
+                /* Input zoom prevention on mobile */
+                input, select, textarea {
+                    font-size: 16px !important;
+                }
+            }
+            /* Mobile Sticky Bar Container */
+            #toi-mobile-bar {
+                display: none;
+            }
+            @media (max-width: 767px) {
+                #toi-mobile-bar {
+                    display: flex;
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    z-index: 45;
+                    height: calc(56px + env(safe-area-inset-bottom, 0px));
+                    padding-bottom: env(safe-area-inset-bottom, 0px);
+                    background-color: #0f172a;
+                    border-top: 1px solid #334155;
+                    box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+                }
+                #toi-mobile-bar.bar-hidden {
+                    display: none !important;
+                }
+            }
+            .toi-bar-btn {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 56px;
+                text-decoration: none;
+                font-family: inherit;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                color: #e2e8f0;
+                transition: background-color 0.15s, color 0.15s;
+                position: relative;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .toi-bar-btn:active {
+                background-color: rgba(255,255,255,0.1);
+            }
+            .toi-bar-btn:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 12px;
+                bottom: 12px;
+                width: 1px;
+                background-color: #334155;
+            }
+            .toi-bar-btn.btn-quote {
+                background-color: #16a34a;
+                color: #ffffff;
+            }
+            .toi-bar-btn.btn-quote:active {
+                background-color: #15803d;
+            }
+            .toi-bar-btn svg {
+                width: 18px;
+                height: 18px;
+                margin-bottom: 2px;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    document.body.classList.add('has-mobile-contact-bar');
+
+    const bar = document.createElement('nav');
+    bar.id = 'toi-mobile-bar';
+    bar.setAttribute('aria-label', 'Quick Contact');
+    bar.innerHTML = `
+        <a href="tel:+919930301181" class="toi-bar-btn" data-product="${productName}" aria-label="Call Tatvam Overseas">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>Call</span>
+        </a>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="toi-bar-btn" data-product="${productName}" aria-label="WhatsApp Tatvam Overseas">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="text-emerald-400"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+        <a href="/contact" class="toi-bar-btn btn-quote" data-product="${productName}" aria-label="Request Quote from Tatvam Overseas">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Get Quote</span>
+        </a>
+    `;
+
+    document.body.appendChild(bar);
+
+    // Hide sticky bar when form fields are focused
+    window.addEventListener('focusin', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+            bar.classList.add('bar-hidden');
+        }
+    });
+    window.addEventListener('focusout', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+            bar.classList.remove('bar-hidden');
+        }
+    });
+}
+
 // Auto-render on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
     renderHeader();
     renderFooter();
+    renderMobileStickyBar();
+    initClarity();
 
     // Dynamically compute and populate years in business across the site (currentYear - 1992)
     const computedYears = new Date().getFullYear() - 1992;

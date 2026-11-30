@@ -24,13 +24,14 @@
         const href = (link.getAttribute('href') || '').trim();
         if (!href) return;
 
+        const productLabel = link.getAttribute('data-product') || (document.querySelector('h1') ? document.querySelector('h1').innerText.trim() : 'General');
+
         // 1. Telephone Clicks
         if (href.startsWith('tel:')) {
-            const phone = href.replace('tel:', '').trim();
             trackEvent('call_click', {
                 event_category: 'Contact',
-                phone_number: phone,
-                link_url: href
+                link_url: href,
+                product: productLabel
             });
             return;
         }
@@ -39,23 +40,32 @@
         if (href.includes('wa.me') || href.includes('api.whatsapp.com') || href.includes('whatsapp://')) {
             trackEvent('whatsapp_click', {
                 event_category: 'Contact',
-                link_url: href
+                link_url: href,
+                product: productLabel
             });
             return;
         }
 
         // 3. Mailto Clicks
         if (href.startsWith('mailto:')) {
-            const email = href.replace('mailto:', '').split('?')[0].trim();
             trackEvent('email_click', {
                 event_category: 'Contact',
-                email_address: email,
-                link_url: href
+                link_url: href,
+                product: productLabel
             });
             return;
         }
 
-        // 4. PDF Downloads
+        // 4. Quote / RFQ Clicks
+        if (href === '/contact' || href === '/contact.html' || href.startsWith('/contact?')) {
+            trackEvent('quote_click', {
+                event_category: 'Conversion',
+                link_url: href,
+                product: productLabel
+            });
+        }
+
+        // 5. PDF Downloads
         if (/\.pdf($|\?)/i.test(href)) {
             const fileName = href.split('/').pop().split('?')[0];
             trackEvent('file_download', {

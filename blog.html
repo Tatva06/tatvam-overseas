@@ -413,12 +413,12 @@
                         </h3>
                         <p class="text-sm text-slate-500">Get weekly LME nickel rates, steel price trends, and new stock alerts delivered to your inbox.</p>
                     </div>
-                    <form id="newsletter-form" class="flex flex-col sm:flex-row w-full lg:w-1/2 gap-3">
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row w-full lg:w-1/2 gap-3" data-clarity-mask="True">
                         <input type="hidden" name="access_key" value="e65ddd09-27a6-4380-aef9-4f4465c4449f">
                         <input type="hidden" name="subject" value="Newsletter Subscription - Tatvam Overseas Inc">
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
-                        <input type="email" name="email" placeholder="Enter your work email address" required class="flex-1 bg-slate-800 text-white px-5 py-3 rounded-lg outline-none border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/50 text-sm transition-all" aria-label="Email address for newsletter">
-                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-xl whitespace-nowrap">
+                        <input type="email" name="email" placeholder="Enter your work email address" required autocomplete="email" data-clarity-mask="True" class="flex-1 bg-slate-800 text-white px-5 py-3 rounded-lg outline-none border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/50 text-base md:text-sm transition-all" aria-label="Email address for newsletter">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-xl whitespace-nowrap min-h-[44px]">
                             Subscribe Now
                         </button>
                     </form>

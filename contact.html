@@ -376,7 +376,7 @@
             </div>
 
             <!-- Contact Form -->
-            <div class="w-full lg:w-7/12 bg-white p-8 lg:p-12 relative">
+            <div class="w-full lg:w-7/12 bg-white p-8 lg:p-12 relative" data-clarity-mask="True">
                 <div class="mb-8">
                     <h2 class="text-3xl font-bold text-slate-900 mb-2">Request a Price Quotation (RFQ)</h2>
                     <p class="text-slate-500 text-sm">Submit your material specifications for domestic or export delivery. Formal quotation provided within 2-4 working hours (Mon-Sat, 9 AM-7 PM IST).</p>
@@ -387,7 +387,7 @@
                     class="hidden mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm font-medium"
                     role="alert" aria-live="assertive"></div>
 
-                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm" class="space-y-6" novalidate>
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm" class="space-y-6" novalidate data-clarity-mask="True">
                     <!-- Web3Forms Config -->
                     <input type="hidden" name="access_key" value="e65ddd09-27a6-4380-aef9-4f4465c4449f">
                     <input type="hidden" name="subject" value="New RFQ Quotation Request - Tatvam Overseas Website">
@@ -436,7 +436,7 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
                                 <label for="product_grade" class="block text-xs font-bold text-slate-700 uppercase mb-1">Material Grade <span class="text-red-500">*</span></label>
-                                <select id="product_grade" name="product_grade" required class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                                <select id="product_grade" name="product_grade" required class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                     <option value="" disabled selected>Select Grade</option>
                                     <option value="SS 304 / 304L">SS 304 / 304L (Standard)</option>
                                     <option value="SS 202 (Jindal J1 / J4)">SS 202 (Jindal J1 / J4)</option>
@@ -453,7 +453,7 @@
                             </div>
                             <div>
                                 <label for="product_form" class="block text-xs font-bold text-slate-700 uppercase mb-1">Product Form <span class="text-red-500">*</span></label>
-                                <select id="product_form" name="product_form" required class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                                <select id="product_form" name="product_form" required class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                     <option value="" disabled selected>Select Form</option>
                                     <option value="Sheet / Plate">Sheet / Plate</option>
                                     <option value="Slit Coil / Strip">Slit Coil / Strip</option>
@@ -468,13 +468,13 @@
                         <div class="grid md:grid-cols-3 gap-4">
                             <div>
                                 <label for="dimensions_thickness" class="block text-xs font-bold text-slate-700 uppercase mb-1">Size &amp; Thickness <span class="text-red-500">*</span></label>
-                                <input type="text" id="dimensions_thickness" name="dimensions_thickness" required
-                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none"
+                                <input type="text" id="dimensions_thickness" name="dimensions_thickness" required data-clarity-mask="True"
+                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none"
                                        placeholder="e.g. 4x8 ft, 1.5 mm">
                             </div>
                             <div>
                                 <label for="surface_finish" class="block text-xs font-bold text-slate-700 uppercase mb-1">Surface Finish</label>
-                                <select id="surface_finish" name="surface_finish" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                                <select id="surface_finish" name="surface_finish" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                     <option value="2B Cold Rolled Mill Finish" selected>2B Cold Rolled (Standard)</option>
                                     <option value="No.4 Hairline Satin (Laser Film)">No.4 Hairline (Laser PVC)</option>
                                     <option value="BA Bright Annealed">BA Bright Annealed</option>
@@ -488,8 +488,8 @@
                             </div>
                             <div>
                                 <label for="quantity" class="block text-xs font-bold text-slate-700 uppercase mb-1">Quantity <span class="text-red-500">*</span></label>
-                                <input type="text" id="quantity" name="quantity" required
-                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none"
+                                <input type="text" id="quantity" name="quantity" required inputmode="numeric" data-clarity-mask="True"
+                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none"
                                        placeholder="e.g. 500 kg, 20 sheets, 1 FCL">
                             </div>
                         </div>
@@ -502,13 +502,13 @@
                         <div class="grid md:grid-cols-3 gap-4">
                             <div>
                                 <label for="destination_port" class="block text-xs font-bold text-slate-700 uppercase mb-1">Destination Country &amp; Port <span class="text-red-500">*</span></label>
-                                <input type="text" id="destination_port" name="destination_port" required
-                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none"
+                                <input type="text" id="destination_port" name="destination_port" required autocomplete="address-level2" data-clarity-mask="True"
+                                       class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none"
                                        placeholder="e.g. UAE (Jebel Ali), Dammam, Mumbai">
                             </div>
                             <div>
                                 <label for="incoterm" class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Incoterm</label>
-                                <select id="incoterm" name="incoterm" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                                <select id="incoterm" name="incoterm" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                     <option value="CIF (Cost, Insurance & Freight)">CIF (Port of Discharge)</option>
                                     <option value="FOB (Free on Board - JNPT/Nhava Sheva)">FOB (JNPT / Nhava Sheva)</option>
                                     <option value="CFR (Cost & Freight)">CFR (Cost and Freight)</option>
@@ -517,7 +517,7 @@
                             </div>
                             <div>
                                 <label for="mtc_inspection" class="block text-xs font-bold text-slate-700 uppercase mb-1">MTC / Testing Required</label>
-                                <select id="mtc_inspection" name="mtc_inspection" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                                <select id="mtc_inspection" name="mtc_inspection" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                     <option value="EN 10204 3.1 Mill Test Certificate (Standard)" selected>EN 10204 3.1 MTC (Standard)</option>
                                     <option value="Third-Party Inspection (TPI)">Third-Party Inspection (TPI)</option>
                                     <option value="PMI Spectrometry Test Certificate">PMI Spectrometry Test</option>
@@ -528,7 +528,7 @@
 
                         <div>
                             <label for="timeframe" class="block text-xs font-bold text-slate-700 uppercase mb-1">Delivery Timeframe Required</label>
-                            <select id="timeframe" name="timeframe" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-white outline-none">
+                            <select id="timeframe" name="timeframe" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-white outline-none">
                                 <option value="Immediate / Ex-Stock Dispatch">Immediate / Ready Ex-Stock</option>
                                 <option value="Within 1-2 Weeks">Within 1-2 Weeks</option>
                                 <option value="Within 30 Days (Scheduled Production)">Within 30 Days</option>
@@ -544,14 +544,14 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
                                 <label for="name" class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Name <span class="text-red-500">*</span></label>
-                                <input type="text" id="name" name="name" required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-slate-50 outline-none"
+                                <input type="text" id="name" name="name" required autocomplete="name" data-clarity-mask="True"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-slate-50 outline-none"
                                        placeholder="Full Name">
                             </div>
                             <div>
                                 <label for="company" class="block text-xs font-bold text-slate-700 uppercase mb-1">Company / Organization <span class="text-red-500">*</span></label>
-                                <input type="text" id="company" name="company" required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-slate-50 outline-none"
+                                <input type="text" id="company" name="company" required autocomplete="organization" data-clarity-mask="True"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-slate-50 outline-none"
                                        placeholder="Company / Firm Name">
                             </div>
                         </div>
@@ -559,14 +559,14 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
                                 <label for="email" class="block text-xs font-bold text-slate-700 uppercase mb-1">Corporate Email <span class="text-red-500">*</span></label>
-                                <input type="email" id="email" name="email" required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-slate-50 outline-none"
+                                <input type="email" id="email" name="email" required autocomplete="email" data-clarity-mask="True"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-slate-50 outline-none"
                                        placeholder="procurement@company.com">
                             </div>
                             <div>
                                 <label for="phone" class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp (with Country Code) <span class="text-red-500">*</span></label>
-                                <input type="tel" id="phone" name="phone" required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-slate-50 outline-none"
+                                <input type="tel" id="phone" name="phone" required autocomplete="tel" data-clarity-mask="True"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-slate-50 outline-none"
                                        placeholder="+971 50 1234567 or +91 99303 01181">
                             </div>
                         </div>
@@ -578,8 +578,8 @@
                             <label for="message" class="block text-xs font-bold text-slate-700 uppercase">Additional Specifications / Notes</label>
                             <span id="charCount" class="text-xs text-slate-400 font-medium font-mono">0/1000</span>
                         </div>
-                        <textarea id="message" name="message" rows="4" maxlength="1000"
-                                  class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm bg-slate-50 resize-none outline-none"
+                        <textarea id="message" name="message" rows="4" maxlength="1000" data-clarity-mask="True"
+                                  class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base md:text-sm bg-slate-50 resize-none outline-none"
                                   placeholder="Provide any custom tolerances, specific mill brand requirements (e.g. Jindal), cutting dimensions, or delivery instructions..."></textarea>
                     </div>
 
