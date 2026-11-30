@@ -217,7 +217,7 @@ class SmartFloatingWidget {
     createWidgetDOM() {
         const container = document.createElement('div');
         container.id = 'floating-widgets';
-        container.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 items-end font-sans';
+        container.className = 'fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-3 items-end font-sans';
         
         // Chat Window
         const chatWindow = document.createElement('div');
