@@ -23,7 +23,7 @@
     <link rel="prefetch" href="/about">
 
     <!-- Preload hero image -->
-    <link rel="preload" as="image" href="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2" imagesrcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=2 640w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2 1024w" imagesizes="100vw" fetchpriority="high">
 
     <!-- Open Graph Tags -->
     <meta property="og:locale" content="en_IN">
@@ -227,8 +227,14 @@
         <section class="hero-slider relative h-[85vh] lg:h-[90vh] overflow-hidden bg-slate-900" aria-label="Hero">
 
 
-            <div class="slide active"
-                style="background-image: url('assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2'); background-size:cover; background-position:center;">
+            <div class="slide active relative">
+                <img src="/assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2"
+                    srcset="/assets/images/tatvamoverseasinc-warehouse-stock-mobile.webp?v=2 640w, /assets/images/tatvamoverseasinc-warehouse-stock.webp?v=2 1024w"
+                    sizes="100vw"
+                    alt="Tatvam Overseas Inc Stainless Steel Warehouse Mumbai"
+                    width="1024" height="1024"
+                    fetchpriority="high" decoding="sync"
+                    class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-slate-900/40"></div>
                 <div class="container mx-auto px-6 relative h-full flex items-center z-10">
                     <div class="max-w-3xl space-y-6">
@@ -1431,11 +1437,11 @@
     <footer id="site-footer" class="bg-slate-900 text-slate-400 font-sans border-t-4 border-emerald-600"
         role="contentinfo"></footer>
 
-    <!-- Scripts (data first, then logic) -->
-    <script src="/js/components.js"></script>
-    <script src="/js/data.js"></script>
-    <script src="/js/grade-wizard.js"></script>
-    <script src="/js/script.js"></script>
+    <!-- Scripts (deferred for parallel download & non-blocking render) -->
+    <script defer src="/js/components.js"></script>
+    <script defer src="/js/data.js"></script>
+    <script defer src="/js/grade-wizard.js"></script>
+    <script defer src="/js/script.js"></script>
     <script>
         // Initialize AOS after scripts load
         document.addEventListener('DOMContentLoaded', () => {
