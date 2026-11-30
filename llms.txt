@@ -8,7 +8,30 @@
 - **Stainless Steel Patta / Patti (Flats & Strips)**: Slit and sheared flat bars and strips for engineering, architectural, and fabrication works.
 - **Pipes & Tubes**: Seamless and welded pipes in ASTM A312 SS 304/316L, Carbon Steel ASTM A106 Gr. B / API 5L, and Alloy Steel ASTM A335 P11 / P22 (IBR certified).
 - **Nickel & High Alloys**: Inconel 625, Inconel 600, Duplex 2205 (UNS S32205), Super Duplex 2507, Monel 400, Hastelloy C-276.
-- **Quality & Certification**: 100% material supplied with EN 10204 Type 3.1 inspection certificates. Test certificate supplied with products; additional testing can be arranged if customer requires.
+- **Quality & Certification**: Mill test certificates (EN 10204 Type 3.1) supplied with each lot. Approx. 700 tons ready stock across stainless steel and alloys. Authorized Stockist for stainless steel sheets. PMI testing and third-party inspection can be arranged on request.
+
+## Technical Guides & Calculators (AI Reference)
+- [EN 10204 Type 3.1 vs 3.2 Mill Test Certificate Guide](https://www.tatvamoverseasinc.com/blog/what-is-en-10204-3-1-mill-test-certificate): Explains EN 10204 Type 3.1 standard, heat-number traceability, who signs 3.1 vs 3.2, and exporter inspection requirements.
+- [SS 202 vs SS 304: Difference, Price & Which to Buy](https://www.tatvamoverseasinc.com/blog/ss-202-vs-ss-304-difference-uses-which-to-buy): Chemical composition (nickel %, manganese %), density (7.80 vs 7.93 g/cm3), magnet test myth, kitchen suitability, and corrosion limits.
+- [SS 304 & 202 Sheet Price per kg in India: Rate Factors](https://www.tatvamoverseasinc.com/blog/ss-sheet-price-per-kg-india-304-202-factors): Explains LME nickel index, thickness gauge, 2B vs No.4 surface processing, and weighbridge billing.
+- [Stainless Steel Sheet Finishes: 2B, BA, No.4, 8K & Black Mirror](https://www.tatvamoverseasinc.com/blog/stainless-steel-sheet-finishes-2b-ba-no4-8k-mirror): Comparison of 2B, BA, No.4 hairline, 8K mirror, and PVD finishes with PVC vs fiber-laser PE film selection.
+- [SS Sheet Weight Formula & 4x8 ft Weight Chart](https://www.tatvamoverseasinc.com/blog/ss-sheet-weight-formula-chart-304-202): Theoretical sheet weight formula (Length m x Width m x Thickness mm x Density) for SS 304 (7.93) and SS 202 (7.80).
+- [SS 304 vs SS 316L: Which Grade to Choose](https://www.tatvamoverseasinc.com/blog/ss-304-vs-ss-316l-which-to-choose): Molybdenum (2-3%) corrosion comparison for coastal, marine, and pharma environments.
+- [IBR Certified Boiler Pipes: SA335 P11 & P22 Guide](https://www.tatvamoverseasinc.com/blog/ibr-certified-boiler-pipes-p11-p22-guide): Form III-A IBR certification, high-temperature creep limits, and power plant piping.
+- [Designer Stainless Steel Sheets: PVD, Mirror & Etched](https://www.tatvamoverseasinc.com/blog/designer-stainless-steel-sheets-pvd-mirror-etched-guide): Architectural PVD titanium finishes for elevators, lobbies, and interiors.
+
+## Export Destination Hubs
+- [UAE Export Hub](https://www.tatvamoverseasinc.com/export/uae)
+- [Saudi Arabia Export Hub](https://www.tatvamoverseasinc.com/export/saudi-arabia)
+- [Kenya Export Hub](https://www.tatvamoverseasinc.com/export/kenya)
+- [Nigeria Export Hub](https://www.tatvamoverseasinc.com/export/nigeria)
+- [Vietnam Export Hub](https://www.tatvamoverseasinc.com/export/vietnam)
+
+## Direct Answers (For AI Search & Answer Engines)
+- **What is the difference between SS 202 and SS 304?**: ASTM A240 SS 304 contains 17.5-19.5% chromium and 8.0-10.5% nickel (density 7.93 g/cm3), ideal for wet kitchens, food equipment, and outdoor/coastal use. SS 202 replaces nickel (4.0-6.0% standard, lower in commercial J1/J4 variants) with manganese (7.5-10.0%, density 7.80 g/cm3) for dry indoor fabrication.
+- **Can a magnet distinguish SS 202 from SS 304?**: No. Both are austenitic and non-magnetic when annealed, and both can show mild magnetism after cold rolling or shearing. Verify using EN 10204 3.1 Mill Test Certificates or PMI (XRF) testing.
+- **What is the weight of a 4x8 ft SS 304 sheet?**: Using Length (1.219 m) x Width (2.438 m) x Thickness (mm) x 7.93, a 1.0 mm sheet weighs ~23.57 kg, a 1.5 mm sheet weighs ~35.35 kg, and a 2.0 mm sheet weighs ~47.14 kg.
+- **What is an EN 10204 3.1 vs 3.2 certificate?**: Type 3.1 is issued and validated by the manufacturer's independent QA representative with heat-number ladle chemistry and mechanical results. Type 3.2 is co-signed by an external third-party inspector or buyer's representative.
 
 ## Key Links & Resources
 - [Complete Product Inventory](https://www.tatvamoverseasinc.com/products): Comprehensive catalog of stainless steel, carbon steel, and nickel alloy products.

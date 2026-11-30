@@ -12,7 +12,9 @@ function initSmartSearch() {
     // Build search index
     const searchIndex = products.map(p => ({
         id: p.id,
-        text: `${p.grade} ${p.description} ${p.category} ${p.department}`.toLowerCase(),
+        text: `${p.grade || ''} ${p.category || ''} ${p.department || ''} ${p.description || ''}`.toLowerCase(),
+        gradeLower: (p.grade || '').toLowerCase(),
+        categoryLower: (p.category || '').toLowerCase(),
         grade: p.grade,
         category: p.category,
         image: typeof getProductImage === 'function' ? getProductImage(p) : p.image
@@ -29,15 +31,11 @@ function initSmartSearch() {
         }
         
         debounceTimer = setTimeout(() => {
-            // Fuzzy search
             const results = searchIndex
-                .map(item => {
-                    const score = fuzzyScore(query, item.text);
-                    return { ...item, score };
-                })
-                .filter(item => item.score > 0.3)
+                .map(item => ({ ...item, score: smartSearchScore(query, item) }))
+                .filter(item => item.score >= 0.45)
                 .sort((a, b) => b.score - a.score)
-                .slice(0, 5);
+                .slice(0, 6);
             
             if (results.length === 0) {
                 autocomplete.innerHTML = '<div class="p-4 text-slate-400 text-sm text-center">No matches found</div>';
@@ -58,8 +56,8 @@ function initSmartSearch() {
             `).join('');
             
             autocomplete.classList.remove('hidden');
-            lucide.createIcons();
-        }, 300);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }, 200);
     });
     
     // Close on outside click
@@ -70,22 +68,36 @@ function initSmartSearch() {
     });
 }
 
-function fuzzyScore(query, text) {
-    // Simple fuzzy matching algorithm
-    let score = 0;
-    let queryIndex = 0;
-    
-    for (let i = 0; i < text.length && queryIndex < query.length; i++) {
-        if (text[i] === query[queryIndex]) {
-            score += 1;
-            queryIndex++;
+function smartSearchScore(query, item) {
+    if (item.gradeLower === query) return 3.0;
+    if (item.gradeLower.startsWith(query)) return 2.5;
+    if (item.gradeLower.includes(query)) return 2.0;
+    if (item.categoryLower.includes(query)) return 1.6;
+    if (item.text.includes(query)) return 1.3;
+
+    // Multi-word token matching (e.g. "ss 304 sheet")
+    const tokens = query.split(/\s+/).filter(Boolean);
+    if (tokens.length > 1) {
+        let matched = 0;
+        for (const tok of tokens) {
+            if (item.gradeLower.includes(tok)) matched += 1.2;
+            else if (item.text.includes(tok)) matched += 1.0;
+        }
+        const tokenScore = matched / tokens.length;
+        if (tokenScore >= 0.5) return tokenScore;
+    }
+
+    // Subsequence fuzzy fallback normalized by query length (not description length)
+    let matchedChars = 0;
+    let qIdx = 0;
+    const target = item.gradeLower || item.text;
+    for (let i = 0; i < target.length && qIdx < query.length; i++) {
+        if (target[i] === query[qIdx]) {
+            matchedChars++;
+            qIdx++;
         }
     }
-    
-    // Boost exact substring matches
-    if (text.includes(query)) score += query.length;
-    
-    return score / Math.max(query.length, text.length);
+    return matchedChars / query.length;
 }
 
 function selectSearchResult(id) {
