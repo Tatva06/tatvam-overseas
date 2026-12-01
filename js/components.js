@@ -608,6 +608,7 @@ function renderFooter() {
                         <li><a href="/products" class="hover:text-emerald-400 transition-colors block">Complete Inventory</a></li>
                         <li><a href="/mtc" class="hover:text-emerald-400 transition-colors block">Quality &amp; MTC</a></li>
                         <li><a href="/blog" class="hover:text-emerald-400 transition-colors block">Technical Knowledge Hub</a></li>
+                        <li><a href="/guides" class="hover:text-emerald-400 transition-colors block">Stainless Steel Guides &amp; Tools</a></li>
                         <li><a href="/contact" class="hover:text-emerald-400 transition-colors block">Contact &amp; Locations</a></li>
                         <li><a href="/privacypolicy" class="hover:text-emerald-400 transition-colors block">Privacy Policy</a></li>
                         <li><a href="/terms" class="hover:text-emerald-400 transition-colors block">Terms &amp; Conditions</a></li>

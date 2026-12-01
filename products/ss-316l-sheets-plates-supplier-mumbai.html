@@ -102,44 +102,44 @@
     }
     </script>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What factors determine SS 316L plate and sheet prices in Mumbai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SS 316L prices depend on London Metal Exchange (LME) nickel and molybdenum quotes, plate thickness, surface finish (2B, No.4 hairline, No.1 pickled), custom shearing or waterjet profiling, and total order volume."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What sizes, thicknesses, and finishes are available in stock?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We stock SS 316/316L plates and sheets from 0.8 mm up to 75.0 mm thickness in widths of 1250 mm, 1500 mm, 2000 mm, and 2500 mm with lengths up to 6000 mm. Finishes include 2B, No.4 hairline with PVC film, and No.1 pickled."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What standards and test certificates accompany SS 316L orders?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "All SS 316L stock conforms to ASTM A240, ASME SA240, and NACE MR0175/ISO 15156. Shipments are accompanied by EN 10204 3.1 MTCs showing heat numbers, chemical composition and mechanical properties with heat numbers, chemical analysis, mechanical tensile tests, and IGC Practice E corrosion results."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What payment terms do you support for domestic and international buyers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We work on advance payment. For domestic orders, payment is accepted by RTGS/NEFT. For exports, payment is by bank transfer (TT). Payment terms are confirmed in your quotation."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "What factors determine SS 316L plate and sheet prices in Mumbai?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SS 316L prices depend on London Metal Exchange (LME) nickel and molybdenum quotes, plate thickness, surface finish (2B, No.4 hairline, No.1 pickled), custom shearing or waterjet profiling, and total order volume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What sizes, thicknesses, and finishes are available in stock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We stock SS 316/316L plates and sheets from 0.8 mm up to 75.0 mm thickness in widths of 1250 mm, 1500 mm, 2000 mm, and 2500 mm with lengths up to 6000 mm. Finishes include 2B, No.4 hairline with PVC film, and No.1 pickled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What standards and test certificates accompany SS 316L orders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All SS 316L stock conforms to ASTM A240, ASME SA240, and NACE MR0175/ISO 15156. Shipments are accompanied by EN 10204 3.1 MTCs showing heat numbers, chemical composition and mechanical properties with heat numbers, chemical analysis, mechanical tensile tests, and IGC Practice E corrosion results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What payment terms do you support for domestic and international buyers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We work on advance payment. For domestic orders, payment is accepted by RTGS/NEFT. For exports, payment is by bank transfer (TT). Payment terms are confirmed in your quotation."
+      }
     }
+  ]
+}
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
@@ -321,7 +321,15 @@
                     </div>
                 </section>
 
-                                                <!-- Visible FAQs Section matching FAQPage Schema -->
+                                                
+                <section class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">How to Order</h2>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        Send your required grade, size, thickness, finish, and quantity via our <a href="/contact" class="text-emerald-600 font-semibold hover:underline">Mumbai sales desk</a> or WhatsApp (+91 99303 01181). Mill test certificates supplied with each lot, and PMI testing and third-party inspection can be arranged on request.
+                    </p>
+                </section>
+
+                <!-- Visible FAQs Section matching FAQPage Schema -->
                 <section class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm">
                     <h2 class="text-2xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-100 flex items-center gap-2">
                         <i data-lucide="help-circle" class="w-5 h-5 text-emerald-600"></i> Frequently Asked Questions About SS 316L Marine Plates & Sheets
@@ -388,8 +396,7 @@
                     </p>
                     <div class="space-y-3">
                         <a href="/contact" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all text-sm">
-                            <i data-lucide="mail" class="w-4 h-4"></i> Send Inquiry
-                        </a>
+                            <i data-lucide="mail" class="w-4 h-4"></i> Mumbai sales desk</a>
                         <a href="https://wa.me/919930301181" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl transition-all text-sm">
                             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Sales
                         </a>
@@ -420,16 +427,10 @@
                             </span>
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="/calculator" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-xs font-bold text-slate-700 border border-slate-100">
-                            <span class="flex items-center gap-2">
-                                <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i> Weight Calculator
-                            </span>
+                        <a href="/calculator" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-xs font-bold text-slate-700 border border-slate-100">steel weight formula tool
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="/mtc" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-xs font-bold text-slate-700 border border-slate-100">
-                            <span class="flex items-center gap-2">
-                                <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i> How to Read an MTC
-                            </span>
+                        <a href="/mtc" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-xs font-bold text-slate-700 border border-slate-100">MTC traceability hub
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </a>
                         <a href="/assets/TatvamOverseasInc_Catalog_2026.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 transition-colors text-xs font-bold text-slate-700 border border-slate-100">
