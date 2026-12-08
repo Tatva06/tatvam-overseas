@@ -78,3 +78,12 @@ Microsoft Clarity provides heatmap visualization, session recording, and click a
    - Monitor WhatsApp conversion clicks across product hubs, blog posts, and calculator pages.
 3. **Product Inventory Hubs & Weight Calculator**:
    - Observe engagement on grade comparison tables and interactive weight calculation tools.
+
+---
+
+## Asset Minification & Cache Versioning (`vercel.json`)
+
+- `/assets/*`, `/css/*`, and `/js/*` are served with `Cache-Control: public, max-age=31536000, immutable`.
+- HTML files reference minified assets (`/css/style.min.css?v=20261208` and `/js/*.min.js?v=20261208`).
+- Whenever updating `css/style.css` or `js/*.js`, regenerate the `.min.*` files using `npx --yes esbuild <file> --minify --outfile=<min-file>` (no dev dependencies added to `package.json`) and bump the `?v=YYYYMMDD` query string in HTML files so browsers fetch the updated asset immediately.
+- Original unoptimized images are archived in `src-images/` (excluded from Vercel deployment via `.vercelignore`).

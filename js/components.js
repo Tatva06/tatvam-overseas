@@ -361,7 +361,7 @@ function renderHeader() {
                 <!-- Brand: Logo + Name -->
                 <a href="/" translate="no" class="flex items-center gap-3 group shrink-0" aria-label="Tatvam Overseas Inc">
                     <div class="bg-white rounded-md border border-slate-200 shadow-sm p-1 shrink-0 group-hover:shadow-md transition-shadow">
-                        <img src="/assets/TATVAM LOGO.jpg" alt="TOI – Tatvam Overseas Inc Logo"
+                        <img src="/assets/tatvam-logo.webp" alt="TOI – Tatvam Overseas Inc Logo"
                              class="h-10 w-auto object-contain block" translate="no" loading="eager" width="67" height="40">
                     </div>
                     <div class="leading-tight" translate="no">
@@ -468,19 +468,9 @@ function renderHeader() {
     `;
     }
 
-    // Initialize hidden Google Translate engine: immediate only if a translation cookie is active, else after interaction/idle
+    // Initialize hidden Google Translate engine only if a translation cookie is active (or when user opens the language menu)
     if (document.cookie && document.cookie.indexOf('googtrans=') !== -1) {
         initHiddenGoogleTranslate();
-    } else {
-        let gtLoaded = false;
-        const triggerGt = () => {
-            if (gtLoaded) return;
-            gtLoaded = true;
-            ['pointerdown', 'keydown', 'scroll'].forEach(ev => window.removeEventListener(ev, triggerGt));
-            initHiddenGoogleTranslate();
-        };
-        ['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, triggerGt, { once: true, passive: true }));
-        window.addEventListener('load', () => setTimeout(triggerGt, 4500), { once: true });
     }
 
     // Re-create icons for new elements
@@ -501,6 +491,7 @@ function renderHeader() {
     // Toggle translate panel (desktop & mobile fallback)
     window.toggleHeaderTranslate = function(e) {
         if (e) e.stopPropagation();
+        initHiddenGoogleTranslate();
         const panel = document.getElementById('header-translate-panel');
         if (!panel) return;
         panel.classList.toggle('hidden');

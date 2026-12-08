@@ -4841,3 +4841,5 @@ img[src] {
     }
   }
 }
+
+#site-header:empty{display:block;min-height:116px}@media(min-width:768px){#site-header:empty{min-height:115px}}

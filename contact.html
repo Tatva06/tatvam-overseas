@@ -42,24 +42,39 @@
     <noscript>
         <link
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap"
-            rel="stylesheet">
+            rel="stylesheet" media="print" onload="this.media='all'"><noscript><link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap"
+            rel="stylesheet"></noscript>
     </noscript>
 
-    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/style.min.css?v=20261208" />
 
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-2C5PC2BWQJ');
+  (function() {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function(ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function() { setTimeout(loadGtag, 3000); }, { once: true });
+  })();
 </script>
-<script defer src="/js/analytics.js"></script>
+<script defer src="/js/analytics.min.js?v=20261208"></script>
 
     <style>
         .faq-content {
@@ -1002,12 +1017,12 @@
     </script>
 
     <!-- Load Global Scripts -->
-    <script defer src="/js/components.js"></script>
+    <script defer src="/js/components.min.js?v=20261208"></script>
     <!-- TODO: UNUSED - REMOVED TO REDUCE LOAD BURDEN -->
-    <!-- <script defer src="/js/data.js"></script> -->
-    <!-- <script defer src="/js/blog-data.js"></script> -->
-    <!-- <script defer src="/js/grade-wizard.js"></script> -->
-    <script defer src="/js/script.js"></script>
+    <!-- <script defer src="/js/data.min.js?v=20261208"></script> -->
+    <!-- <script defer src="/js/blog-data.min.js?v=20261208"></script> -->
+    <!-- <script defer src="/js/grade-wizard.min.js?v=20261208"></script> -->
+    <script defer src="/js/script.min.js?v=20261208"></script>
 </body>
 
 </html>

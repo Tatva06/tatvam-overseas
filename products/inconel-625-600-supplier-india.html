@@ -32,21 +32,35 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
     <!-- Icons & Styling -->
-    <script defer src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/css/style.min.css?v=20261208">
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2C5PC2BWQJ');
-    </script>
-    <script defer src="/js/analytics.js"></script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2C5PC2BWQJ');
+  (function() {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function(ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function() { setTimeout(loadGtag, 3000); }, { once: true });
+  })();
+</script>
+    <script defer src="/js/analytics.min.js?v=20261208"></script>
 
     <!-- Schema Structured Data -->
     <script type="application/ld+json">
@@ -150,6 +164,7 @@
   ]
 }
     </script>
+    <link rel="preload" as="image" href="/assets/images/pool/nickel_alloy.webp" fetchpriority="high">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
     <header id="site-header" class="sticky top-0 z-50"></header>
@@ -193,7 +208,7 @@
                 </div>
                 <div class="relative">
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
-                        <img src="/assets/images/pool/nickel_alloy.webp" alt="Inconel 625 and 600 High Nickel Alloy Stock Tatvam Overseas India" width="600" height="400" loading="lazy" class="w-full h-80 object-cover">
+                        <img src="/assets/images/pool/nickel_alloy.webp" alt="Inconel 625 and 600 High Nickel Alloy Stock Tatvam Overseas India" width="600" height="400" loading="eager" fetchpriority="high" class="w-full h-80 object-cover">
                         <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-5">
                             <div class="flex items-center justify-between text-xs text-slate-300">
                                 <span><strong>Delivery:</strong> Pan-India & Export</span>
@@ -462,7 +477,7 @@
     </main>
 
     <footer id="site-footer" class="bg-slate-900 text-slate-400 font-sans border-t-4 border-emerald-600"></footer>
-    <script src="/js/components.js"></script>
+    <script defer src=\"/js/components.min.js?v=20261208\"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof lucide !== 'undefined') lucide.createIcons();
