@@ -44,7 +44,7 @@ function initMarketTicker() {
                 }
             }
             if (meta && data.updatedAtIST) {
-                meta.textContent = `Updated: ${data.updatedAtIST} • Data: MetalCharts & FX`;
+                meta.textContent = `Updated: ${data.updatedAtIST} • India Market Parity (MCX/LME/Spot)`;
             }
 
             const metalOrder = ['NI', 'CR', 'MO', 'ZN', 'JBP', 'HG', 'ALI'];
@@ -453,7 +453,7 @@ function renderHeader() {
                 </div>
             </div>
             <div id="toi-ticker-meta" class="hidden lg:flex shrink-0 h-full items-center px-3 bg-white border-l border-slate-200 text-[10px] text-slate-500 font-medium whitespace-nowrap z-10">
-                Data: MetalCharts &amp; ECB
+                India Market Parity (MCX/LME/Spot)
             </div>
         `;
         headerEl.insertAdjacentElement('afterend', tickerDiv);

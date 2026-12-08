@@ -1,0 +1,21 @@
+{
+  "_notes": {
+    "purpose": "Calibrated landed-cost & domestic market parity multipliers converting raw international LME/COMEX/Global spot prices into Indian domestic (MCX / Mumbai) market parity.",
+    "ALI": "Aluminum: LME spot -> MCX/Mumbai landed parity (customs duty, freight & domestic premium).",
+    "NI": "Nickel: LME spot -> Mumbai industrial parity.",
+    "ZN": "Zinc: LME spot -> MCX/Mumbai parity.",
+    "HG": "Copper: LME/COMEX spot -> MCX/Mumbai parity.",
+    "JBP": "Steel: Global benchmark -> Indian domestic parity.",
+    "XPT": "Platinum: Global spot -> India parity.",
+    "XAU_INDIA_FACTOR": "Gold 24K: Global spot -> Indian bullion parity (import duty, GST & local premium).",
+    "XAG_INDIA_FACTOR": "Silver: Global spot -> Indian bullion parity (import duty, GST & local premium)."
+  },
+  "ALI": 1.26,
+  "NI": 1.08,
+  "ZN": 1.12,
+  "HG": 1.10,
+  "JBP": 1.05,
+  "XPT": 1.12,
+  "XAU_INDIA_FACTOR": 1.09,
+  "XAG_INDIA_FACTOR": 1.09
+}

@@ -1,6 +1,6 @@
 {
-  "updatedAtIST": "08 Dec, 04:23 PM IST",
-  "updatedAtISO": "2026-12-08T10:53:54.133Z",
+  "updatedAtIST": "08 Dec, 04:30 PM IST",
+  "updatedAtISO": "2026-12-08T11:00:38.954Z",
   "isWeekend": false,
   "metals": {
     "NI": {
@@ -54,17 +54,17 @@
     },
     "XAU": {
       "symbol": "XAU",
-      "name": "GOLD (24K SPOT)",
-      "price": 7685,
+      "name": "GOLD (24K)",
+      "price": 12272.53,
       "unit": "/g",
-      "changePct": 0.28
+      "changePct": 0.43
     },
     "XAG": {
       "symbol": "XAG",
       "name": "SILVER",
-      "price": 92.4,
-      "unit": "/g",
-      "changePct": -0.54
+      "price": 148006.06,
+      "unit": "/kg",
+      "changePct": 1.26
     },
     "XPT": {
       "symbol": "XPT",
@@ -79,25 +79,25 @@
       "pair": "USD/INR",
       "price": 92.82,
       "unit": "INR",
-      "changePct": 0.1
+      "changePct": 0
     },
     "GBP": {
       "pair": "GBP/INR",
       "price": 120.61,
       "unit": "INR",
-      "changePct": 0.17
+      "changePct": 0
     },
     "EUR": {
       "pair": "EUR/INR",
       "price": 100.86,
       "unit": "INR",
-      "changePct": 0.11
+      "changePct": 0
     },
     "AED": {
       "pair": "AED/INR",
       "price": 25.27,
       "unit": "INR",
-      "changePct": 9.54
+      "changePct": 0
     }
   }
 }
