@@ -186,116 +186,6 @@ function initHiddenGoogleTranslate() {
                 background-color: transparent !important;
                 box-shadow: none !important;
             }
-            /* ══ Two-Tier Header ══ */
-            .toi-top-bar {
-                background: #ffffff;
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23e2e8f0' stroke-width='0.6'/%3E%3Ccircle cx='30' cy='30' r='1.2' fill='%23cbd5e1'/%3E%3Ccircle cx='0' cy='0' r='1.2' fill='%23cbd5e1'/%3E%3Ccircle cx='60' cy='0' r='1.2' fill='%23cbd5e1'/%3E%3Ccircle cx='0' cy='60' r='1.2' fill='%23cbd5e1'/%3E%3Ccircle cx='60' cy='60' r='1.2' fill='%23cbd5e1'/%3E%3C/svg%3E");
-                border-bottom: 1px solid #e2e8f0;
-                position: relative;
-                z-index: 20;
-            }
-            /* Desktop nav bar */
-            .toi-nav-desktop {
-                display: none;
-                position: relative;
-                background: transparent;
-                height: 40px;
-                overflow: hidden;
-                z-index: 10;
-            }
-            @media (min-width: 768px) {
-                .toi-nav-desktop { display: block; }
-                .toi-mobile-nav  { display: none !important; }
-            }
-            /* Full-width dark slate bar with diagonal left cut */
-            .toi-nav-slab {
-                position: absolute;
-                inset: 0;
-                background: #0f172a;
-                clip-path: polygon(3% 0%, 100% 0%, 100% 100%, 0% 100%);
-                z-index: 0;
-            }
-            /* Nav links row on top of slab */
-            .toi-nav-links {
-                position: absolute;
-                top: 0; right: 0; bottom: 0; left: 0;
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-                padding: 0 1.5rem;
-                gap: 0;
-                z-index: 1;
-            }
-            .toi-nav-link {
-                display: flex !important;
-                align-items: center !important;
-                height: 100% !important;
-                padding: 0 1.1rem !important;
-                color: #94a3b8 !important;
-                font-size: 0.72rem !important;
-                font-weight: 700 !important;
-                letter-spacing: 0.12em !important;
-                border-bottom: 3px solid transparent !important;
-                transition: color 0.15s, border-color 0.15s !important;
-                text-decoration: none !important;
-                white-space: nowrap !important;
-                text-transform: uppercase !important;
-            }
-            .toi-nav-link:hover {
-                color: #ffffff !important;
-                border-bottom-color: rgba(34,197,94,0.55) !important;
-            }
-            .toi-nav-link.active {
-                color: #ffffff !important;
-                font-weight: 800 !important;
-                border-bottom-color: #22c55e !important;
-            }
-            /* WhatsApp pill button */
-            .toi-wa-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
-                padding: 8px 20px;
-                border-radius: 9999px;
-                border: 2px solid #16a34a;
-                color: #16a34a;
-                background: transparent;
-                font-weight: 700;
-                font-size: 0.82rem;
-                letter-spacing: 0.04em;
-                text-decoration: none;
-                transition: background 0.18s, color 0.18s;
-                white-space: nowrap;
-                cursor: pointer;
-            }
-            .toi-wa-btn:hover { background: #16a34a; color: #fff; }
-            .toi-wa-btn:hover svg path { fill: #fff; }
-            /* GET QUOTE diagonal button */
-            .toi-quote-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 10px 28px 10px 36px;
-                background: #16a34a;
-                color: #fff;
-                font-weight: 900;
-                font-size: 0.8rem;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                text-decoration: none;
-                clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
-                transition: background 0.18s;
-                white-space: nowrap;
-                cursor: pointer;
-                line-height: 1;
-            }
-            /* Desktop vs Mobile CTA visibility */
-            .toi-desktop-cta { display: flex !important; }
-            .toi-mobile-cta  { display: none !important; }
-            @media (max-width: 1023px) {
-                .toi-desktop-cta { display: none !important; }
-                .toi-mobile-cta  { display: flex !important; }
-            }
         `;
         document.head.appendChild(style);
 
@@ -543,9 +433,16 @@ function renderHeader() {
                 </a>
             </div>
         </div>
+    `;
+    }
 
-        <!-- ════════════ ROW 3: Live Metal & Forex Benchmark Ticker Bar ════════════ -->
-        <div id="toi-market-ticker" class="toi-ticker-wrap w-full h-9 bg-slate-50 border-y border-slate-200 flex items-center overflow-hidden select-none text-[11px]" translate="no" aria-label="Live Metal and Forex Benchmarks">
+    if (!document.getElementById('toi-market-ticker')) {
+        const tickerDiv = document.createElement('div');
+        tickerDiv.id = 'toi-market-ticker';
+        tickerDiv.className = 'toi-ticker-wrap w-full h-9 bg-slate-50 border-y border-slate-200 flex items-center overflow-hidden select-none text-[11px] relative z-40';
+        tickerDiv.setAttribute('translate', 'no');
+        tickerDiv.setAttribute('aria-label', 'Live Metal and Forex Benchmarks');
+        tickerDiv.innerHTML = `
             <div class="shrink-0 h-full bg-slate-900 text-white flex items-center gap-1.5 pl-3 pr-5 font-extrabold tracking-wider uppercase text-[10px] z-10" style="clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);">
                 <span id="toi-ticker-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                 <span id="toi-ticker-badge">LIVE BENCHMARKS</span>
@@ -558,8 +455,8 @@ function renderHeader() {
             <div id="toi-ticker-meta" class="hidden lg:flex shrink-0 h-full items-center px-3 bg-white border-l border-slate-200 text-[10px] text-slate-500 font-medium whitespace-nowrap z-10">
                 Data: MetalCharts &amp; ECB
             </div>
-        </div>
-    `;
+        `;
+        headerEl.insertAdjacentElement('afterend', tickerDiv);
     }
 
     initMarketTicker();
