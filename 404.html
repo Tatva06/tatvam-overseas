@@ -14,18 +14,31 @@
     <meta name="description" content="The page you are looking for could not be found. Explore stainless steel sheets, pipes, nickel alloys and metal weight calculators at Tatvam Overseas Inc.">
     <meta name="robots" content="noindex, follow">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/css/style.min.css?v=20261208"/>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-2C5PC2BWQJ');
+  (function() {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2C5PC2BWQJ';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function(ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function() { setTimeout(loadGtag, 3000); }, { once: true });
+  })();
 </script>
-<script defer src="/js/analytics.js"></script>
+<script defer src="/js/analytics.min.js?v=20261208"></script>
 </head>
 <body class="bg-slate-900 text-slate-100 flex items-center justify-center min-h-screen text-center px-6">
     <div class="max-w-md mx-auto py-12">
