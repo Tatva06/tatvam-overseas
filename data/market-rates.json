@@ -1,6 +1,6 @@
 {
-  "updatedAtIST": "08 Dec, 04:40 PM IST",
-  "updatedAtISO": "2026-12-08T11:10:48.785Z",
+  "updatedAtIST": "09 Dec, 04:54 AM IST",
+  "updatedAtISO": "2026-12-08T23:24:09.794Z",
   "isWeekend": false,
   "metals": {
     "NI": {
@@ -55,16 +55,16 @@
     "XAU": {
       "symbol": "XAU",
       "name": "GOLD (24K)",
-      "price": 12959.93,
+      "price": 12861.99,
       "unit": "/g",
-      "changePct": 0.52
+      "changePct": -0.24
     },
     "XAG": {
       "symbol": "XAG",
       "name": "SILVER",
-      "price": 156.27,
+      "price": 153.96,
       "unit": "/g",
-      "changePct": 1.33
+      "changePct": -0.17
     },
     "XPT": {
       "symbol": "XPT",
