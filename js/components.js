@@ -44,7 +44,7 @@ function initMarketTicker() {
                 }
             }
             if (meta && data.updatedAtIST) {
-                meta.textContent = `Updated: ${data.updatedAtIST} • Data: MetalCharts & ECB`;
+                meta.textContent = `Updated: ${data.updatedAtIST} • Data: MetalCharts & FX`;
             }
 
             const metalOrder = ['NI', 'CR', 'MO', 'ZN', 'JBP', 'HG', 'ALI'];
