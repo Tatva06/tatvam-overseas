@@ -9,7 +9,8 @@ const OUT_PATH = path.join(ROOT, 'data', 'market-rates.json');
 const PARITY_PATH = path.join(ROOT, 'config', 'india-parity.json');
 const USAGE_LOG_PATH = path.join(ROOT, 'data', 'api-usage-log.json');
 
-const INDUSTRIAL_METALS = ['NI', 'ZN', 'JBP', 'HG', 'ALI', 'XPT'];
+const METALCHARTS_SYMBOLS = ['NI', 'ZN', 'JBP', 'HG', 'ALI', 'XAU', 'XAG', 'XPT'];
+const PRECIOUS_METALS = new Set(['XAU', 'XAG', 'XPT']);
 const FX_SYMBOLS = ['USD', 'GBP', 'EUR', 'AED'];
 const GRAMS_PER_TOZ = 31.1034768;
 const LB_PER_KG = 2.20462262;
@@ -44,10 +45,11 @@ function getISTInfo() {
   return { updatedAtIST, updatedAtISO: now.toISOString(), isWeekend, monthKey };
 }
 
-function convertIndustrialPrice(sym, rawPrice, rawUnit, parityMultiplier) {
+function convertMetalPrice(sym, rawPrice, rawUnit, parityMultiplier) {
   const u = String(rawUnit || '').toLowerCase().trim();
 
-  if (sym === 'XPT') {
+  if (PRECIOUS_METALS.has(sym)) {
+    // Target: INR per gram (/g)
     let perGram = rawPrice;
     if (!u || u.includes('toz') || u.includes('troy') || u === 'oz') {
       perGram = rawPrice / GRAMS_PER_TOZ;
@@ -57,7 +59,7 @@ function convertIndustrialPrice(sym, rawPrice, rawUnit, parityMultiplier) {
     return { price: perGram * parityMultiplier, unit: '/g' };
   }
 
-  // Industrial metals target: INR per kg
+  // Industrial metals target: INR per kg (/kg)
   let perKg = rawPrice;
   if (u === 'mt' || u.includes('tonne') || u.includes('metric_ton') || u === 't') {
     perKg = rawPrice / 1000;
@@ -67,6 +69,9 @@ function convertIndustrialPrice(sym, rawPrice, rawUnit, parityMultiplier) {
     perKg = rawPrice * 1000;
   } else if (u.includes('toz') || u.includes('troy') || u === 'oz') {
     perKg = (rawPrice / GRAMS_PER_TOZ) * 1000;
+  } else if (!u) {
+    // Default MetalCharts units when unit field is omitted: HG in lb, others in metric ton
+    perKg = sym === 'HG' ? rawPrice * LB_PER_KG : rawPrice / 1000;
   }
 
   return { price: perKg * parityMultiplier, unit: '/kg' };
@@ -90,7 +95,7 @@ function extractMetalEntry(payload, sym, fallback, parity) {
 
   const rawUnit = typeof raw === 'object' ? (raw.unit || raw.units || '') : '';
   const mult = Number(parity?.[sym] ?? 1);
-  const converted = convertIndustrialPrice(sym, rawPrice, rawUnit, mult);
+  const converted = convertMetalPrice(sym, rawPrice, rawUnit, mult);
 
   const change = typeof raw === 'object'
     ? Number(raw.change_24h ?? raw.changePct ?? raw.change_pct ?? raw.changePercent ?? raw.pct_change ?? raw.change ?? fallback?.changePct ?? 0)
@@ -98,7 +103,7 @@ function extractMetalEntry(payload, sym, fallback, parity) {
 
   return {
     symbol: sym,
-    name: fallback?.name || sym,
+    name: sym === 'XAU' ? 'GOLD (24K)' : (fallback?.name || sym),
     price: Number(converted.price.toFixed(2)),
     unit: converted.unit,
     changePct: Number.isFinite(change) ? Number(change.toFixed(2)) : 0,
@@ -145,10 +150,10 @@ async function fetchOpenExchangeRates(existingFx) {
   return updated;
 }
 
-// Call 2: Indian Gold & Silver Parity (data-asg.goldprice.org, with api.gold-api.com fallback)
+// Bullion fallback / live parity via goldprice.org (or gold-api.com) when MetalCharts key is absent
 async function fetchGoldSilverIndia(existingMetals, parity, usdInr) {
-  const xauFactor = Number(parity?.XAU_INDIA_FACTOR ?? 1.09);
-  const xagFactor = Number(parity?.XAG_INDIA_FACTOR ?? 1.09);
+  const xauFactor = Number(parity?.XAU ?? 1.15);
+  const xagFactor = Number(parity?.XAG ?? 1.15);
 
   try {
     const res = await fetch('https://data-asg.goldprice.org/dbXRates/INR', {
@@ -159,13 +164,13 @@ async function fetchGoldSilverIndia(existingMetals, parity, usdInr) {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
       },
     });
-    console.log(`[fetch-rates] Call 2 goldprice.org HTTP status: ${res.status}`);
+    console.log(`[fetch-rates] Bullion goldprice.org HTTP status: ${res.status}`);
     if (res.ok) {
       const payload = await res.json();
       const item = payload?.items?.[0];
       if (item && Number.isFinite(Number(item.xauPrice)) && Number.isFinite(Number(item.xagPrice))) {
         const goldPerGram = (Number(item.xauPrice) / GRAMS_PER_TOZ) * xauFactor;
-        const silverPerKg = ((Number(item.xagPrice) / GRAMS_PER_TOZ) * 1000) * xagFactor;
+        const silverPerGram = (Number(item.xagPrice) / GRAMS_PER_TOZ) * xagFactor;
         const updated = { ...existingMetals };
         updated.XAU = {
           symbol: 'XAU',
@@ -177,18 +182,17 @@ async function fetchGoldSilverIndia(existingMetals, parity, usdInr) {
         updated.XAG = {
           symbol: 'XAG',
           name: 'SILVER',
-          price: Number(silverPerKg.toFixed(2)),
-          unit: '/kg',
+          price: Number(silverPerGram.toFixed(2)),
+          unit: '/g',
           changePct: Number((Number(item.pcXag) || 0).toFixed(2)),
         };
         return updated;
       }
     }
   } catch (err) {
-    console.warn('[fetch-rates] goldprice.org primary failed, trying fallback:', err.message);
+    console.warn('[fetch-rates] goldprice.org failed, trying fallback:', err.message);
   }
 
-  // Fallback via api.gold-api.com (USD/oz * USD/INR)
   if (!Number.isFinite(usdInr) || usdInr <= 0) {
     throw new Error('goldprice.org failed and no USD/INR rate for fallback');
   }
@@ -196,12 +200,11 @@ async function fetchGoldSilverIndia(existingMetals, parity, usdInr) {
     fetch('https://api.gold-api.com/price/XAU', { headers: { Accept: 'application/json' } }),
     fetch('https://api.gold-api.com/price/XAG', { headers: { Accept: 'application/json' } }),
   ]);
-  console.log(`[fetch-rates] Call 2 fallback gold-api.com HTTP: XAU=${rXau.status}, XAG=${rXag.status}`);
   if (!rXau.ok || !rXag.ok) throw new Error(`gold-api.com HTTP ${rXau.status}/${rXag.status}`);
   const [dXau, dXag] = await Promise.all([rXau.json(), rXag.json()]);
 
   const goldPerGram = ((Number(dXau.price) * usdInr) / GRAMS_PER_TOZ) * xauFactor;
-  const silverPerKg = (((Number(dXag.price) * usdInr) / GRAMS_PER_TOZ) * 1000) * xagFactor;
+  const silverPerGram = ((Number(dXag.price) * usdInr) / GRAMS_PER_TOZ) * xagFactor;
   const updated = { ...existingMetals };
   updated.XAU = {
     symbol: 'XAU',
@@ -213,18 +216,18 @@ async function fetchGoldSilverIndia(existingMetals, parity, usdInr) {
   updated.XAG = {
     symbol: 'XAG',
     name: 'SILVER',
-    price: Number(silverPerKg.toFixed(2)),
-    unit: '/kg',
+    price: Number(silverPerGram.toFixed(2)),
+    unit: '/g',
     changePct: Number(existingMetals?.XAG?.changePct ?? 0),
   };
   return updated;
 }
 
-// Call 3: Industrial & Alloying Metals (MetalCharts API)
+// Call 2: All Metals (MetalCharts API)
 async function fetchMetalCharts(existingMetals, parity) {
   const apiKey = (process.env.METALCHARTS_API_KEY || '').trim();
   if (!apiKey) {
-    console.warn('[fetch-rates] Call 3 METALCHARTS_API_KEY not set; preserving previous industrial metal rates.');
+    console.warn('[fetch-rates] Call 2 METALCHARTS_API_KEY not set; preserving previous industrial metal rates.');
     return { metals: existingMetals, updated: false, httpStatus: 'SKIPPED_NO_KEY' };
   }
 
@@ -235,18 +238,16 @@ async function fetchMetalCharts(existingMetals, parity) {
     },
   });
 
-  console.log(`[fetch-rates] Call 3 MetalCharts HTTP status: ${res.status}`);
+  console.log(`[fetch-rates] Call 2 MetalCharts HTTP status: ${res.status}`);
   if (!res.ok) {
     return { metals: existingMetals, updated: false, httpStatus: res.status };
   }
 
   const payload = await res.json();
   console.log('[fetch-rates] MetalCharts top-level keys:', Object.keys(payload || {}));
-  const sample = payload?.prices?.ALI || payload?.data?.ALI || payload?.ALI || null;
-  if (sample) console.log('[fetch-rates] MetalCharts ALI sample:', JSON.stringify(sample));
 
   const updated = { ...existingMetals };
-  for (const sym of INDUSTRIAL_METALS) {
+  for (const sym of METALCHARTS_SYMBOLS) {
     const entry = extractMetalEntry(payload, sym, existingMetals?.[sym], parity);
     if (entry) updated[sym] = entry;
   }
@@ -254,15 +255,15 @@ async function fetchMetalCharts(existingMetals, parity) {
 }
 
 function appendUsageLog(ist, mcStatus) {
-  const log = readJsonSafe(USAGE_LOG_PATH, { quotaMonthlyLimit: 200, runs: [] });
+  const log = readJsonSafe(USAGE_LOG_PATH, { quotaMonthlyLimit: 200, cost: '₹0.00', runs: [] });
   const runs = Array.isArray(log.runs) ? log.runs : [];
   runs.push({
     timestampIST: ist.updatedAtIST,
     timestampISO: ist.updatedAtISO,
     month: ist.monthKey,
     metalChartsHttpStatus: mcStatus,
+    cost: '₹0.00',
   });
-  // Keep last 200 entries
   const trimmed = runs.slice(-200);
   const monthlyCalls = trimmed.filter(
     (r) => r.month === ist.monthKey && typeof r.metalChartsHttpStatus === 'number'
@@ -272,11 +273,12 @@ function appendUsageLog(ist, mcStatus) {
     quotaMonthlyLimit: 200,
     currentMonth: ist.monthKey,
     monthlyMetalChartsCalls: monthlyCalls,
+    cost: '₹0.00',
     runs: trimmed,
   };
   fs.mkdirSync(path.dirname(USAGE_LOG_PATH), { recursive: true });
   fs.writeFileSync(USAGE_LOG_PATH, JSON.stringify(nextLog, null, 2) + '\n', 'utf8');
-  console.log(`[fetch-rates] MetalCharts monthly usage: ${monthlyCalls}/200 (${ist.monthKey})`);
+  console.log(`[fetch-rates] MetalCharts monthly usage: ${monthlyCalls}/200 (${ist.monthKey}) | cost=₹0.00`);
 }
 
 async function main() {
@@ -287,8 +289,8 @@ async function main() {
   let metals = { ...(existing.metals || {}) };
   let forex = { ...(existing.forex || {}) };
   let fxOk = false;
-  let bullionOk = false;
   let mcOk = false;
+  let bullionOk = false;
   let mcStatus = 'NOT_RUN';
 
   try {
@@ -296,13 +298,6 @@ async function main() {
     fxOk = true;
   } catch (err) {
     console.error('[fetch-rates] open.er-api failed:', err.message);
-  }
-
-  try {
-    metals = await fetchGoldSilverIndia(metals, parity, forex?.USD?.price);
-    bullionOk = true;
-  } catch (err) {
-    console.error('[fetch-rates] goldprice.org failed:', err.message);
   }
 
   try {
@@ -315,13 +310,22 @@ async function main() {
     mcStatus = 'ERROR';
   }
 
+  if (!mcOk) {
+    try {
+      metals = await fetchGoldSilverIndia(metals, parity, forex?.USD?.price);
+      bullionOk = true;
+    } catch (err) {
+      console.error('[fetch-rates] Bullion fallback failed:', err.message);
+    }
+  }
+
   appendUsageLog(ist, mcStatus);
 
   // Preserve manual weekly benchmarks CR (Ferro-Chrome) & MO (Molybdenum)
   if (existing.metals?.CR) metals.CR = existing.metals.CR;
   if (existing.metals?.MO) metals.MO = existing.metals.MO;
 
-  if (!fxOk && !bullionOk && !mcOk && existing.updatedAtIST) {
+  if (!fxOk && !mcOk && !bullionOk && existing.updatedAtIST) {
     console.warn('[fetch-rates] All API calls failed; skipping market-rates.json overwrite.');
     return;
   }
@@ -336,7 +340,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`[fetch-rates] Updated ${OUT_PATH} (${ist.updatedAtIST}) | USD/INR=${forex?.USD?.price} | XAU=${metals?.XAU?.price}/g | XAG=${metals?.XAG?.price}/kg`);
+  console.log(`[fetch-rates] Updated ${OUT_PATH} (${ist.updatedAtIST}) | USD/INR=${forex?.USD?.price} | XAU=${metals?.XAU?.price}/g | XAG=${metals?.XAG?.price}/g`);
 }
 
 main().catch((err) => {

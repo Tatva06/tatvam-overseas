@@ -31,7 +31,7 @@ function initMarketTicker() {
         }
     };
 
-    fetch('/data/market-rates.json')
+    fetch(`/data/market-rates.json?t=${Math.floor(Date.now() / 60000)}`)
         .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
         .then(data => {
             if (badge && dot) {

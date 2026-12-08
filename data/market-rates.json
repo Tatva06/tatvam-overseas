@@ -1,12 +1,12 @@
 {
-  "updatedAtIST": "08 Dec, 04:30 PM IST",
-  "updatedAtISO": "2026-12-08T11:00:38.954Z",
+  "updatedAtIST": "08 Dec, 04:40 PM IST",
+  "updatedAtISO": "2026-12-08T11:10:48.785Z",
   "isWeekend": false,
   "metals": {
     "NI": {
       "symbol": "NI",
       "name": "NICKEL (LME)",
-      "price": 1348.5,
+      "price": 1448,
       "unit": "/kg",
       "changePct": 0.84
     },
@@ -27,49 +27,49 @@
     "ZN": {
       "symbol": "ZN",
       "name": "ZINC",
-      "price": 268.2,
+      "price": 353.5,
       "unit": "/kg",
       "changePct": 0.62
     },
     "JBP": {
       "symbol": "JBP",
       "name": "STEEL",
-      "price": 54.8,
+      "price": 56.5,
       "unit": "/kg",
       "changePct": -0.18
     },
     "HG": {
       "symbol": "HG",
       "name": "COPPER",
-      "price": 814.6,
+      "price": 1167,
       "unit": "/kg",
       "changePct": 1.12
     },
     "ALI": {
       "symbol": "ALI",
       "name": "ALUMINUM",
-      "price": 236.9,
+      "price": 301.5,
       "unit": "/kg",
       "changePct": 0.45
     },
     "XAU": {
       "symbol": "XAU",
       "name": "GOLD (24K)",
-      "price": 12272.53,
+      "price": 12959.93,
       "unit": "/g",
-      "changePct": 0.43
+      "changePct": 0.52
     },
     "XAG": {
       "symbol": "XAG",
       "name": "SILVER",
-      "price": 148006.06,
-      "unit": "/kg",
-      "changePct": 1.26
+      "price": 156.27,
+      "unit": "/g",
+      "changePct": 1.33
     },
     "XPT": {
       "symbol": "XPT",
       "name": "PLATINUM",
-      "price": 2690,
+      "price": 3420,
       "unit": "/g",
       "changePct": 0.19
     }
