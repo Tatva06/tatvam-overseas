@@ -1,0 +1,103 @@
+{
+  "updatedAtIST": "08 Dec, 04:01 PM IST",
+  "updatedAtISO": "2026-12-08T10:31:55.765Z",
+  "isWeekend": false,
+  "metals": {
+    "NI": {
+      "symbol": "NI",
+      "name": "NICKEL (LME)",
+      "price": 1348.5,
+      "unit": "/kg",
+      "changePct": 0.84
+    },
+    "CR": {
+      "symbol": "CR",
+      "name": "CHROMIUM (FeCr)",
+      "price": 112.4,
+      "unit": "/kg",
+      "changePct": 0.35
+    },
+    "MO": {
+      "symbol": "MO",
+      "name": "MOLYBDENUM",
+      "price": 3980,
+      "unit": "/kg",
+      "changePct": -0.42
+    },
+    "ZN": {
+      "symbol": "ZN",
+      "name": "ZINC",
+      "price": 268.2,
+      "unit": "/kg",
+      "changePct": 0.62
+    },
+    "JBP": {
+      "symbol": "JBP",
+      "name": "STEEL",
+      "price": 54.8,
+      "unit": "/kg",
+      "changePct": -0.18
+    },
+    "HG": {
+      "symbol": "HG",
+      "name": "COPPER",
+      "price": 814.6,
+      "unit": "/kg",
+      "changePct": 1.12
+    },
+    "ALI": {
+      "symbol": "ALI",
+      "name": "ALUMINUM",
+      "price": 236.9,
+      "unit": "/kg",
+      "changePct": 0.45
+    },
+    "XAU": {
+      "symbol": "XAU",
+      "name": "GOLD (24K)",
+      "price": 7685,
+      "unit": "/g",
+      "changePct": 0.28
+    },
+    "XAG": {
+      "symbol": "XAG",
+      "name": "SILVER",
+      "price": 92.4,
+      "unit": "/g",
+      "changePct": -0.54
+    },
+    "XPT": {
+      "symbol": "XPT",
+      "name": "PLATINUM",
+      "price": 2690,
+      "unit": "/g",
+      "changePct": 0.19
+    }
+  },
+  "forex": {
+    "USD": {
+      "pair": "USD/INR",
+      "price": 92.73,
+      "unit": "INR",
+      "changePct": 9.45
+    },
+    "GBP": {
+      "pair": "GBP/INR",
+      "price": 120.41,
+      "unit": "INR",
+      "changePct": 11.54
+    },
+    "EUR": {
+      "pair": "EUR/INR",
+      "price": 100.75,
+      "unit": "INR",
+      "changePct": 12.59
+    },
+    "AED": {
+      "pair": "AED/INR",
+      "price": 23.07,
+      "unit": "INR",
+      "changePct": 0.05
+    }
+  }
+}

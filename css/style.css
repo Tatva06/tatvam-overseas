@@ -4842,4 +4842,11 @@ img[src] {
   }
 }
 
-#site-header:empty{display:block;min-height:116px}@media(min-width:768px){#site-header:empty{min-height:115px}}
+#site-header:empty{display:block;min-height:152px}@media(min-width:768px){#site-header:empty{min-height:151px}}
+@keyframes toi-marquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+.toi-ticker-track{display:flex;width:max-content;animation:toi-marquee 42s linear infinite;will-change:transform}
+.toi-ticker-wrap:hover .toi-ticker-track{animation-play-state:paused}
+
+.text-rose-600{color:#e11d48}
+.bg-amber-400{background-color:#fbbf24}
+.pr-5{padding-right:1.25rem}
