@@ -22,7 +22,7 @@ function initMarketTicker() {
             `</button><span class="text-slate-300 px-0.5" aria-hidden="true">|</span>`;
     }
 
-    window.toiTickerQuoteClick = function() {
+    window.toiTickerQuoteClick = function () {
         const target = document.getElementById('contactForm') || document.getElementById('quote');
         if (target) {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -199,7 +199,7 @@ function initHiddenGoogleTranslate() {
                 if (banner) banner.style.display = 'none';
             });
             obs.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
-        } catch (e) {}
+        } catch (e) { }
     }
 
     // Hidden container for Google's native select element
@@ -211,7 +211,7 @@ function initHiddenGoogleTranslate() {
         document.body.appendChild(div);
     }
 
-    window.googleTranslateElementInitUniversal = function() {
+    window.googleTranslateElementInitUniversal = function () {
         new google.translate.TranslateElement(
             { pageLanguage: 'en', autoDisplay: false },
             'google_translate_element_hidden'
@@ -223,10 +223,10 @@ function initHiddenGoogleTranslate() {
     document.body.appendChild(s);
 }
 
-window.selectSiteLanguage = function(langCode, langName, flag) {
+window.selectSiteLanguage = function (langCode, langName, flag) {
     const domain = window.location.hostname;
     const targetGoogleCode = langCode.startsWith('en') ? 'en' : langCode;
-    
+
     // Set cookie
     if (targetGoogleCode === 'en') {
         document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
@@ -482,7 +482,7 @@ function renderHeader() {
     });
 
     // Toggle translate panel (desktop & mobile fallback)
-    window.toggleHeaderTranslate = function(e) {
+    window.toggleHeaderTranslate = function (e) {
         if (e) e.stopPropagation();
         initHiddenGoogleTranslate();
         const panel = document.getElementById('header-translate-panel');
@@ -492,7 +492,7 @@ function renderHeader() {
     };
 
     // Close translate panel when clicking outside
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         const panel = document.getElementById('header-translate-panel');
         const btn = document.getElementById('header-lang-btn');
         const mobileBtn = document.getElementById('header-lang-btn-mobile');
@@ -726,10 +726,10 @@ function initClarity() {
             window.removeEventListener(evt, loadClarity);
         });
 
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", TODO_CLARITY_ID.trim());
     }
 
