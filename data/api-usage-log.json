@@ -36,6 +36,13 @@
       "month": "2026-12",
       "metalChartsHttpStatus": "SKIPPED_NO_KEY",
       "cost": "₹0.00"
+    },
+    {
+      "timestampIST": "10 Dec, 12:59 PM IST",
+      "timestampISO": "2026-12-10T07:29:32.079Z",
+      "month": "2026-12",
+      "metalChartsHttpStatus": "SKIPPED_NO_KEY",
+      "cost": "₹0.00"
     }
   ]
 }
