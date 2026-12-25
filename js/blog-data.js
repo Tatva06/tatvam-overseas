@@ -1904,6 +1904,26 @@ const blogs = [
           <li>Highest lifetime sustainability among common structural metals when analysed per service year.</li>
         </ul>
       </div>`
+  },
+  {
+    id: "astm-a312-stainless-steel-pipes-tp304-tp316-tp321-tp310s",
+    title: "ASTM A312 Pipes: TP304, TP316, TP321, TP310S",
+    category: "Technical Guide",
+    date: "2026-12-25",
+    readTime: "5 min read",
+    excerpt: "ASTM A312 stainless steel pipe grades explained: TP304, TP316, TP321 and TP310S, seamless vs welded, and what to send when you order.",
+    image: "/assets/images/pool/pipes.webp",
+    content: `<p class="mb-4 text-slate-700">ASTM A312 covers seamless, straight-seam welded, and heavily cold-worked welded austenitic stainless steel pipe in grades TP304, TP304L, TP316, TP316L, TP321, TP310S, and 309.</p>${blogCTA()}`
+  },
+  {
+    id: "ss-round-bar-rod-weight-formula-chart-304-202",
+    title: "SS Round Bar Weight Formula & Chart (304, 202)",
+    category: "Technical Guide",
+    date: "2026-12-25",
+    readTime: "5 min read",
+    excerpt: "SS 304 and SS 202 round bar weight formula and kg per metre chart (8 mm to 50 mm), square bar weights, worked examples and free calculator.",
+    image: "/assets/images/pool/rods_round.webp",
+    content: `<p class="mb-4 text-slate-700">Theoretical stainless steel round bar kg/m formula and weight chart from 8 mm to 50 mm for SS 304 (7.93 g/cm3) and SS 202 (7.80 g/cm3).</p>${blogCTA()}`
   }
 
 ];

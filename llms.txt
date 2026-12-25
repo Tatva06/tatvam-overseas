@@ -19,6 +19,10 @@
 - [SS 304 vs SS 316L: Which Grade to Choose](https://www.tatvamoverseasinc.com/blog/ss-304-vs-ss-316l-which-to-choose): Molybdenum (2-3%) corrosion comparison for coastal, marine, and pharma environments.
 - [IBR Certified Boiler Pipes: SA335 P11 & P22 Guide](https://www.tatvamoverseasinc.com/blog/ibr-certified-boiler-pipes-p11-p22-guide): Form III-A IBR certification, high-temperature creep limits, and power plant piping.
 - [Designer Stainless Steel Sheets: PVD, Mirror & Etched](https://www.tatvamoverseasinc.com/blog/designer-stainless-steel-sheets-pvd-mirror-etched-guide): Architectural PVD titanium finishes for elevators, lobbies, and interiors.
+- [ASTM A312 Pipes: TP304, TP316, TP321, TP310S](https://www.tatvamoverseasinc.com/blog/astm-a312-stainless-steel-pipes-tp304-tp316-tp321-tp310s): Covers seamless and welded ASTM A312 stainless steel pipe grades, pipe vs tube sizing, and ordering details.
+- [SS Round Bar Weight Formula & Chart (304, 202)](https://www.tatvamoverseasinc.com/blog/ss-round-bar-rod-weight-formula-chart-304-202): Theoretical round, square, and flat bar weight formulas and kg/m chart (8 mm to 50 mm) for SS 304 and SS 202.
+- [SS 304 ka Rate aur Bhav (Hinglish)](https://www.tatvamoverseasinc.com/hi/ss-304-ka-rate): Hinglish guide on SS 304 sheet rate factors, 304 vs 304L carbon limits, and quote checklist.
+- [Mill Test Certificate Kya Hota Hai (Hinglish)](https://www.tatvamoverseasinc.com/hi/mill-test-certificate-kya-hota-hai): Hinglish guide on MTC fields, heat-number traceability, and EN 10204 2.1, 2.2, 3.1, 3.2 levels.
 
 ## Export Destination Hubs
 - [UAE Export Hub](https://www.tatvamoverseasinc.com/export/uae)
