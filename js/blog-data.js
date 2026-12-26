@@ -1924,6 +1924,46 @@ const blogs = [
     excerpt: "SS 304 and SS 202 round bar weight formula and kg per metre chart (8 mm to 50 mm), square bar weights, worked examples and free calculator.",
     image: "/assets/images/pool/rods_round.webp",
     content: `<p class="mb-4 text-slate-700">Theoretical stainless steel round bar kg/m formula and weight chart from 8 mm to 50 mm for SS 304 (7.93 g/cm3) and SS 202 (7.80 g/cm3).</p>${blogCTA()}`
+  },
+  {
+    id: "black-mirror-finish-stainless-steel-pvd-explained",
+    title: "Black Mirror Finish Stainless Steel Explained",
+    category: "Product Guide",
+    date: "2026-12-27",
+    readTime: "5 min read",
+    excerpt: "Black mirror finish stainless steel explained: how black PVD over 8K mirror is made, care and handling, batch matching, and ordering checklist.",
+    image: "/assets/images/pool/sheets_pvd_black.webp",
+    content: `<p class="mb-4 text-slate-700">Black mirror finish is commonly produced as black PVD over an 8K mirror base. Keep the protective film until installation and order matching panels from one batch.</p>${blogCTA()}`
+  },
+  {
+    id: "ss-pipe-weight-per-metre-formula-chart-304-202",
+    title: "SS Pipe Weight per Metre: Formula & Chart (304, 202)",
+    category: "Technical Guide",
+    date: "2026-12-27",
+    readTime: "5 min read",
+    excerpt: "SS 304 and SS 202 pipe weight per metre formula, worked examples, and theoretical kg/m chart for 25 mm to 89 mm OD pipes, plus common mistakes.",
+    image: "/assets/images/pool/pipes.webp",
+    content: `<p class="mb-4 text-slate-700">Pipe weight per metre (kg/m) = pi x (OD - WT) x WT x density / 1000 for SS 304 (7.93 g/cm3) and SS 202 (7.80 g/cm3).</p>${blogCTA()}`
+  },
+  {
+    id: "welded-vs-seamless-stainless-steel-pipe-which-to-choose",
+    title: "Welded vs Seamless Stainless Pipe: Which to Choose",
+    category: "Technical Guide",
+    date: "2026-12-27",
+    readTime: "5 min read",
+    excerpt: "Welded vs seamless stainless steel pipe under ASTM A312: how each is made, how to specify pipe vs tube, and what to check before ordering.",
+    image: "/assets/images/pool/pipes.webp",
+    content: `<p class="mb-4 text-slate-700">ASTM A312 covers seamless, straight-seam welded, and heavily cold-worked welded austenitic stainless steel pipe. Your specification and application decide which to use.</p>${blogCTA()}`
+  },
+  {
+    id: "inconel-625-vs-inconel-600-differences-uses",
+    title: "Inconel 625 vs Inconel 600: Differences & Uses",
+    category: "Specialty Alloys",
+    date: "2026-12-27",
+    readTime: "4 min read",
+    excerpt: "Inconel 625 (UNS N06625) vs Inconel 600 (UNS N06600) explained: alloying differences, how to choose by service conditions, and ordering checklist.",
+    image: "/assets/images/pool/nickel_alloy.webp",
+    content: `<p class="mb-4 text-slate-700">Inconel 625 (UNS N06625) is a nickel-chromium-molybdenum-niobium alloy; Inconel 600 (UNS N06600) is a nickel-chromium alloy. Inconel is a trademark of Special Metals Corporation.</p>${blogCTA()}`
   }
 
 ];
