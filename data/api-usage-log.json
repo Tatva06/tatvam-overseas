@@ -1,0 +1,13 @@
+{
+  "quotaMonthlyLimit": 200,
+  "currentMonth": "2026-12",
+  "monthlyMetalChartsCalls": 0,
+  "runs": [
+    {
+      "timestampIST": "27 Dec, 12:31 AM IST",
+      "timestampISO": "2026-12-26T19:01:11.779Z",
+      "month": "2026-12",
+      "metalChartsHttpStatus": "SKIPPED_NO_KEY"
+    }
+  ]
+}

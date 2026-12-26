@@ -1,3 +1,89 @@
+function initMarketTicker() {
+    const track = document.getElementById('toi-ticker-track');
+    const badge = document.getElementById('toi-ticker-badge');
+    const dot = document.getElementById('toi-ticker-dot');
+    const metaTime = document.getElementById('toi-ticker-time');
+    if (!track || track.dataset.loaded === '1') return;
+
+    function formatInr(val) {
+        return '₹' + Number(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function buildItemHtml(label, priceText, changePct) {
+        const chg = Number(changePct || 0);
+        const isNeg = chg < 0;
+        const arrow = isNeg ? '▼' : '▲';
+        const sign = chg > 0 ? '+' : '';
+        const cls = isNeg ? 'text-rose-700' : 'text-emerald-700';
+        return `<button type="button" onclick="toiTickerQuoteClick()" class="inline-flex items-center gap-1.5 px-3 py-1 hover:bg-slate-100 rounded transition-colors cursor-pointer whitespace-nowrap">` +
+            `<span class="font-bold text-slate-900">${label}</span>` +
+            `<span class="font-semibold text-slate-700">${priceText}</span>` +
+            `<span class="font-bold ${cls}">${arrow} ${sign}${chg.toFixed(2)}%</span>` +
+            `</button><span class="text-slate-400 px-0.5" aria-hidden="true">|</span>`;
+    }
+
+    window.toiTickerQuoteClick = function () {
+        const target = document.getElementById('contactForm') || document.getElementById('quote');
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            window.location.href = '/contact#contactForm';
+        }
+    };
+
+    const loadRates = () => {
+        fetch(`/data/market-rates.json?t=${Math.floor(Date.now() / 60000)}`)
+            .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+            .then(data => {
+                if (badge && dot) {
+                    if (data.isWeekend) {
+                        badge.textContent = 'FRIDAY CLOSE';
+                        dot.classList.remove('bg-emerald-400', 'animate-pulse');
+                        dot.classList.add('bg-amber-400');
+                    } else {
+                        badge.textContent = 'BENCHMARKS';
+                    }
+                }
+                if (metaTime && data.updatedAtIST) {
+                    metaTime.textContent = `Updated: ${data.updatedAtIST} • Delayed / indicative, not a quote`;
+                }
+
+                const metalOrder = ['NI', 'ZN', 'JBP', 'HG', 'ALI'];
+                const fxOrder = ['USD', 'GBP', 'EUR', 'AED'];
+                const preciousOrder = ['XAU', 'XAG', 'XPT'];
+                const parts = [];
+
+                metalOrder.forEach(sym => {
+                    const m = data.metals && data.metals[sym];
+                    if (m) parts.push(buildItemHtml(m.name || sym, `${formatInr(m.price)}${m.unit || ''}`, m.changePct));
+                });
+                fxOrder.forEach(code => {
+                    const f = data.forex && data.forex[code];
+                    if (f) parts.push(buildItemHtml(f.pair || `${code}/INR`, formatInr(f.price), f.changePct));
+                });
+                preciousOrder.forEach(sym => {
+                    const m = data.metals && data.metals[sym];
+                    if (m) parts.push(buildItemHtml(m.name || sym, `${formatInr(m.price)}${m.unit || ''}`, m.changePct));
+                });
+
+                if (parts.length > 0) {
+                    const strip = parts.join('');
+                    track.innerHTML = strip + strip;
+                    track.dataset.loaded = '1';
+                }
+            })
+            .catch(() => {
+                if (track) track.innerHTML = '<span class="px-4 text-slate-700">Indicative rates temporarily unavailable</span>';
+            });
+    };
+
+    if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadRates, { timeout: 1500 });
+    } else {
+        setTimeout(loadRates, 300);
+    }
+}
+
 // ============================================================================
 // TATVAM OVERSEAS INC - COMPONENTS (Shared Header + Footer)
 // Inject these into every page on DOMContentLoaded
@@ -357,6 +443,33 @@ function renderHeader() {
         </div>
     `;
     }
+
+    if (!document.getElementById('toi-market-ticker')) {
+        const tickerDiv = document.createElement('div');
+        tickerDiv.id = 'toi-market-ticker';
+        tickerDiv.className = 'toi-ticker-wrap w-full h-9 bg-slate-50 border-y border-slate-200 flex items-center overflow-hidden select-none text-[11px] relative z-40';
+        tickerDiv.setAttribute('translate', 'no');
+        tickerDiv.setAttribute('aria-label', 'Indicative Metal and Forex Benchmarks');
+        tickerDiv.innerHTML = `
+            <div class="shrink-0 h-full bg-slate-900 text-white flex items-center gap-1.5 pl-3 pr-5 font-extrabold tracking-wider uppercase text-[10px] z-10" style="clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);">
+                <span id="toi-ticker-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                <span id="toi-ticker-badge">BENCHMARKS</span>
+            </div>
+            <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                <div id="toi-ticker-track" class="toi-ticker-track items-center text-slate-800 font-medium whitespace-nowrap">
+                    <span class="px-4 text-slate-700 text-[11px]">Loading indicative benchmarks&hellip;</span>
+                </div>
+            </div>
+            <div id="toi-ticker-meta" class="hidden lg:flex shrink-0 h-full items-center gap-2 px-3 bg-white border-l border-slate-200 text-[10px] text-slate-700 font-medium whitespace-nowrap z-10">
+                <span id="toi-ticker-time">Delayed / indicative, not a quote</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Source: <a href="https://metalcharts.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">MetalCharts</a> &amp; <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">ExchangeRate-API</a></span>
+            </div>
+        `;
+        headerEl.appendChild(tickerDiv);
+    }
+
+    initMarketTicker();
 
     // Initialize hidden Google Translate engine only if a translation cookie is active (or when user opens the language menu)
     if (document.cookie && document.cookie.indexOf('googtrans=') !== -1) {

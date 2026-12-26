@@ -438,8 +438,8 @@ img[src] { background: none; animation: none; }
 /* ============================================================================
    CLS RESERVATION + TWO-TIER HEADER
    ============================================================================ */
-#site-header:empty { display: block; min-height: 65px; }
-@media (min-width: 768px) { #site-header:empty { min-height: 115px; } }
+#site-header:empty { display: block; min-height: 101px; }
+@media (min-width: 768px) { #site-header:empty { min-height: 151px; } }
 #site-footer:empty { display: block; min-height: 420px; }
 
 .toi-top-bar {
@@ -544,4 +544,18 @@ img[src] { background: none; animation: none; }
 @media (max-width: 1023px) {
   .toi-desktop-cta { display: none !important; }
   .toi-mobile-cta  { display: flex !important; }
+}
+
+@keyframes toi-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.toi-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: toi-marquee 42s linear infinite;
+  will-change: transform;
+}
+.toi-ticker-wrap:hover .toi-ticker-track {
+  animation-play-state: paused;
 }
