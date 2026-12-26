@@ -1,5 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-emerald-600: #047857;
+  --color-green-600: #15803d;
+}
+
+@font-face {
+  font-family: 'Inter-fallback';
+  src: local('Arial'), local('Helvetica Neue');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
 
 /* ---- CSS Variables (legacy compat + new tokens) ---- */
 :root {
@@ -25,7 +38,7 @@
 * { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter-fallback', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #191c1e;
@@ -425,8 +438,10 @@ img[src] { background: none; animation: none; }
 /* ============================================================================
    CLS RESERVATION + TWO-TIER HEADER
    ============================================================================ */
-#site-header:empty { display: block; min-height: 116px; }
+#site-header:empty { display: block; min-height: 108px; }
 @media (min-width: 768px) { #site-header:empty { min-height: 115px; } }
+#site-footer:empty { display: block; min-height: 420px; }
+.bg-white .text-slate-400, .bg-slate-50 .text-slate-400, .bg-emerald-100 .text-slate-400 { color: #475569; }
 
 .toi-top-bar {
   background: #ffffff;
@@ -494,8 +509,8 @@ img[src] { background: none; animation: none; }
   gap: 7px;
   padding: 8px 20px;
   border-radius: 9999px;
-  border: 2px solid #16a34a;
-  color: #16a34a;
+  border: 2px solid #15803d;
+  color: #15803d;
   background: transparent;
   font-weight: 700;
   font-size: 0.82rem;
@@ -505,14 +520,14 @@ img[src] { background: none; animation: none; }
   white-space: nowrap;
   cursor: pointer;
 }
-.toi-wa-btn:hover { background: #16a34a; color: #fff; }
+.toi-wa-btn:hover { background: #15803d; color: #fff; }
 .toi-wa-btn:hover svg path { fill: #fff; }
 .toi-quote-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 28px 10px 36px;
-  background: #16a34a;
+  background: #15803d;
   color: #fff;
   font-weight: 900;
   font-size: 0.8rem;

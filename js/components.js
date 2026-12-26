@@ -416,7 +416,7 @@ function renderFooter() {
                             <i data-lucide="mail" class="w-5 h-5 text-emerald-500"></i>
                             Subscribe to Market Updates
                         </h3>
-                        <p class="text-sm text-slate-500">Get weekly LME nickel rates, steel price trends, and new stock alerts delivered to your inbox.</p>
+                        <p class="text-sm text-slate-300">Get weekly LME nickel rates, steel price trends, and new stock alerts delivered to your inbox.</p>
                     </div>
                     <form id="newsletter-form" class="flex flex-col sm:flex-row w-full lg:w-1/2 gap-3" data-clarity-mask="True">
                         <input type="hidden" name="access_key" value="e65ddd09-27a6-4380-aef9-4f4465c4449f">
@@ -447,10 +447,10 @@ function renderFooter() {
                     <p class="leading-relaxed text-xs text-slate-400">
                         Tatvam Overseas Inc is a Mumbai-based stockist and exporter of stainless steel sheets (SS 304, SS 202, designer sheets), pipes and nickel alloys, supplied with EN 10204 3.1 mill test certificates.
                     </p>
-                    <div class="pt-2 text-[11px] text-slate-500 space-y-1">
-                        <div><strong class="text-slate-400">GSTIN:</strong> 27AHIPJ6958M1ZK</div>
-                        <div><strong class="text-slate-400">IEC:</strong> AHIPJ6958M</div>
-                        <div><strong class="text-slate-400">UDYAM:</strong> UDYAM-MH-19-0338145 (MSME)</div>
+                    <div class="pt-2 text-[11px] text-slate-300 space-y-1">
+                        <div><strong class="text-slate-200">GSTIN:</strong> 27AHIPJ6958M1ZK</div>
+                        <div><strong class="text-slate-200">IEC:</strong> AHIPJ6958M</div>
+                        <div><strong class="text-slate-200">UDYAM:</strong> UDYAM-MH-19-0338145 (MSME)</div>
                     </div>
                     <div class="pt-3 border-t border-slate-800">
                         <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider block mb-2">Find us on</span>
@@ -534,7 +534,7 @@ function renderFooter() {
 
         <!-- Copyright -->
         <div class="bg-black py-5 border-t border-slate-800">
-            <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-slate-600 uppercase tracking-wider">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-slate-300 uppercase tracking-wider">
                 <p>&copy; 2026 Tatvam Overseas Inc. All Rights Reserved. &middot; Designed with excellence by Tatvam Studios.</p>
                 <div class="flex items-center gap-6">
                     <a href="/privacypolicy" class="hover:text-white transition-colors">Privacy Policy</a>
