@@ -23,6 +23,10 @@
 - [SS Round Bar Weight Formula & Chart (304, 202)](https://www.tatvamoverseasinc.com/blog/ss-round-bar-rod-weight-formula-chart-304-202): Theoretical round, square, and flat bar weight formulas and kg/m chart (8 mm to 50 mm) for SS 304 and SS 202.
 - [SS 304 ka Rate aur Bhav (Hinglish)](https://www.tatvamoverseasinc.com/hi/ss-304-ka-rate): Hinglish guide on SS 304 sheet rate factors, 304 vs 304L carbon limits, and quote checklist.
 - [Mill Test Certificate Kya Hota Hai (Hinglish)](https://www.tatvamoverseasinc.com/hi/mill-test-certificate-kya-hota-hai): Hinglish guide on MTC fields, heat-number traceability, and EN 10204 2.1, 2.2, 3.1, 3.2 levels.
+- [Black Mirror Finish Stainless Steel Explained](https://www.tatvamoverseasinc.com/blog/black-mirror-finish-stainless-steel-pvd-explained): Explains how black PVD over 8K mirror is produced, care and handling, batch matching, and ordering details.
+- [SS Pipe Weight per Metre: Formula & Chart (304, 202)](https://www.tatvamoverseasinc.com/blog/ss-pipe-weight-per-metre-formula-chart-304-202): Theoretical pipe kg/m formula, worked examples, and chart for 25 mm to 89 mm OD pipes in SS 304 and SS 202.
+- [Welded vs Seamless Stainless Pipe: Which to Choose](https://www.tatvamoverseasinc.com/blog/welded-vs-seamless-stainless-steel-pipe-which-to-choose): Explains welded vs seamless construction under ASTM A312 and how specifications determine pipe selection.
+- [Inconel 625 vs Inconel 600: Differences & Uses](https://www.tatvamoverseasinc.com/blog/inconel-625-vs-inconel-600-differences-uses): Compares Inconel 625 (UNS N06625) and Inconel 600 (UNS N06600) alloying elements, service selection, and ordering details.
 
 ## Export Destination Hubs
 - [UAE Export Hub](https://www.tatvamoverseasinc.com/export/uae)
