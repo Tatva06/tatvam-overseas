@@ -199,7 +199,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <label class="text-xs text-slate-400 shrink-0">Custom density:</label>
+                            <label class="text-xs text-slate-600 shrink-0">Custom density:</label>
                             <input type="number" id="custom-density" placeholder="e.g. 7.85" step="0.01" min="1" max="25"
                                    class="w-28 border-2 border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-center font-mono"
                                    oninput="setCustomDensity(this.value)">
@@ -217,22 +217,22 @@
                         <div class="form-card active bg-white" onclick="selectForm('sheet')">
                             <div class="form-icon" style="background:#059669"><i data-lucide="square" class="w-6 h-6" style="color:white"></i></div>
                             <div class="font-bold text-slate-900 text-sm">Sheet / Plate</div>
-                            <div class="text-xs text-slate-400 mt-1">Flat sheet product</div>
+                            <div class="text-xs text-slate-600 mt-1">Flat sheet product</div>
                         </div>
                         <div class="form-card bg-white" onclick="selectForm('pipe')">
                             <div class="form-icon"><i data-lucide="circle" class="w-6 h-6 text-slate-500"></i></div>
                             <div class="font-bold text-slate-900 text-sm">Pipe / Tube</div>
-                            <div class="text-xs text-slate-400 mt-1">Hollow section (OD/WT)</div>
+                            <div class="text-xs text-slate-600 mt-1">Hollow section (OD/WT)</div>
                         </div>
                         <div class="form-card bg-white" onclick="selectForm('flat')">
                             <div class="form-icon"><i data-lucide="rectangle-horizontal" class="w-6 h-6 text-slate-500"></i></div>
                             <div class="font-bold text-slate-900 text-sm">Flat Bar</div>
-                            <div class="text-xs text-slate-400 mt-1">Patti / Strip</div>
+                            <div class="text-xs text-slate-600 mt-1">Patti / Strip</div>
                         </div>
                         <div class="form-card bg-white" onclick="selectForm('bar')">
                             <div class="form-icon"><i data-lucide="minus" class="w-6 h-6 text-slate-500"></i></div>
                             <div class="font-bold text-slate-900 text-sm">Round Bar</div>
-                            <div class="text-xs text-slate-400 mt-1">Solid round section</div>
+                            <div class="text-xs text-slate-600 mt-1">Solid round section</div>
                         </div>
                     </div>
                 </div>
@@ -246,7 +246,7 @@
                     </div>
                     <div id="dim-inputs" class="space-y-4"></div>
                     <div class="mt-5 p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Formula</span>
+                        <span class="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1">Formula</span>
                         <span id="formula-text" class="text-sm font-mono text-slate-600 leading-relaxed"></span>
                     </div>
                 </div>
@@ -258,16 +258,16 @@
                             <div class="w-8 h-8 bg-slate-800 text-white rounded-lg flex items-center justify-center"><i data-lucide="history" class="w-4 h-4"></i></div>
                             <h2 class="font-bold text-slate-900 text-lg">Calculation History</h2>
                         </div>
-                        <button onclick="clearHistory()" class="text-xs text-slate-400 hover:text-red-500 transition-colors font-medium">Clear all</button>
+                        <button onclick="clearHistory()" class="text-xs text-slate-600 hover:text-red-500 transition-colors font-medium">Clear all</button>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
                             <thead><tr class="border-b border-slate-100">
-                                <th class="text-left py-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Form</th>
-                                <th class="text-left py-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Grade</th>
-                                <th class="text-left py-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Dimensions</th>
-                                <th class="text-right py-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Weight</th>
-                                <th class="text-right py-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider"></th>
+                                <th class="text-left py-2 text-[10px] text-slate-600 font-bold uppercase tracking-wider">Form</th>
+                                <th class="text-left py-2 text-[10px] text-slate-600 font-bold uppercase tracking-wider">Grade</th>
+                                <th class="text-left py-2 text-[10px] text-slate-600 font-bold uppercase tracking-wider">Dimensions</th>
+                                <th class="text-right py-2 text-[10px] text-slate-600 font-bold uppercase tracking-wider">Weight</th>
+                                <th class="text-right py-2 text-[10px] text-slate-600 font-bold uppercase tracking-wider"></th>
                             </tr></thead>
                             <tbody id="history-body"></tbody>
                         </table>
@@ -603,12 +603,12 @@
         GRADES.forEach(g=>{if(!groups[g.group])groups[g.group]=[];groups[g.group].push(g);});
         document.getElementById('grade-grid').innerHTML=Object.entries(groups).map(([grp,gs])=>`
             <div class="w-full">
-                <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 mt-2">${grp}</div>
+                <div class="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-2 mt-2">${grp}</div>
                 <div class="flex flex-wrap gap-2">${gs.map(g=>`
                     <button onclick="selectGrade('${g.id}')" id="g-${g.id}"
                         class="grade-chip ${g.id===currentGrade?'active':''} text-left">
                         <div class="font-bold text-slate-900 text-xs">${g.label}</div>
-                        <div class="text-[10px] text-slate-400">${g.density} g/cm³</div>
+                        <div class="text-[10px] text-slate-600">${g.density} g/cm³</div>
                     </button>`).join('')}
                 </div>
             </div>`).join('');

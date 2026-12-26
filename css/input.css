@@ -441,7 +441,6 @@ img[src] { background: none; animation: none; }
 #site-header:empty { display: block; min-height: 108px; }
 @media (min-width: 768px) { #site-header:empty { min-height: 115px; } }
 #site-footer:empty { display: block; min-height: 420px; }
-.bg-white .text-slate-400, .bg-slate-50 .text-slate-400, .bg-emerald-100 .text-slate-400 { color: #475569; }
 
 .toi-top-bar {
   background: #ffffff;
