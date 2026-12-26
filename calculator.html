@@ -655,7 +655,7 @@
             c.innerHTML=`<div class="grid grid-cols-3 gap-4">${inp('c-l','Length (mm)','e.g. 2438.4','2438.4')}${inp('c-w','Width (mm)','e.g. 1219.2','1219.2')}${inp('c-t','Thickness (mm)','e.g. 1.0','1.0')}</div>
                 <div class="grid grid-cols-2 gap-4">${inp('c-qty','Quantity (pcs)','e.g. 1','1')}
                 <div class="flex flex-col"><label class="input-label">Dimension Unit</label>
-                <select id="dim-unit" class="calc-input" onchange="runCalc()"><option value="mm">Millimeters (mm)</option><option value="inch">Inches (in)</option><option value="ft">Feet (ft)</option></select></div></div>`;
+                <select id="dim-unit" aria-label="Dimension unit" class="calc-input" onchange="runCalc()"><option value="mm">Millimeters (mm)</option><option value="inch">Inches (in)</option><option value="ft">Feet (ft)</option></select></div></div>`;
         } else if(currentForm==='pipe'){
             c.innerHTML=`<div class="grid grid-cols-2 gap-4">${inp('c-od','Outer Diameter (mm)','e.g. 48.3')}${inp('c-wt','Wall Thickness (mm)','e.g. 3.68')}</div>
                 <div class="grid grid-cols-2 gap-4">${inp('c-l','Length (meters)','e.g. 6','6')}${inp('c-qty','Quantity (pcs)','e.g. 1','1')}</div>`;

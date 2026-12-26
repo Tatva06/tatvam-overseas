@@ -267,7 +267,8 @@ class SmartFloatingWidget {
         const toggleBtn = document.createElement('button');
         toggleBtn.id = 'chat-toggle';
         toggleBtn.className = 'bg-emerald-600 text-white rounded-full shadow-2xl hover:scale-105 transition-transform flex items-center gap-2.5 px-5 py-3.5 border-2 border-white ring-2 ring-emerald-100';
-        toggleBtn.setAttribute('aria-label', 'Open AI Assistant');
+        toggleBtn.style.backgroundColor = '#047857';
+        toggleBtn.setAttribute('aria-label', 'AI Assistant');
         toggleBtn.innerHTML = `
             <i data-lucide="message-square" class="w-5 h-5 shrink-0"></i>
             <span class="text-sm font-bold tracking-wide relative">
