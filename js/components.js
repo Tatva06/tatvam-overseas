@@ -1,3 +1,5 @@
+const ENABLE_MARKET_TICKER = false;
+
 function initMarketTicker() {
     const track = document.getElementById('toi-ticker-track');
     const badge = document.getElementById('toi-ticker-badge');
@@ -444,7 +446,7 @@ function renderHeader() {
     `;
     }
 
-    if (!document.getElementById('toi-market-ticker')) {
+    if (ENABLE_MARKET_TICKER && !document.getElementById('toi-market-ticker')) {
         const tickerDiv = document.createElement('div');
         tickerDiv.id = 'toi-market-ticker';
         tickerDiv.className = 'toi-ticker-wrap w-full h-9 bg-slate-50 border-y border-slate-200 flex items-center overflow-hidden select-none text-[11px] relative z-40';
@@ -492,7 +494,7 @@ function renderHeader() {
         }
     }
 
-    initMarketTicker();
+    if (ENABLE_MARKET_TICKER) initMarketTicker();
 
     // Initialize hidden Google Translate engine only if a translation cookie is active (or when user opens the language menu)
     if (document.cookie && document.cookie.indexOf('googtrans=') !== -1) {
