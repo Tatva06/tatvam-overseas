@@ -45,7 +45,7 @@ function initMarketTicker() {
                     }
                 }
                 if (metaTime && data.updatedAtIST) {
-                    metaTime.textContent = `Updated: ${data.updatedAtIST} • Delayed / indicative, not a quote`;
+                    metaTime.textContent = `Updated: ${data.updatedAtIST}`;
                 }
 
                 const metalOrder = ['NI', 'ZN', 'JBP', 'HG', 'ALI'];
@@ -460,13 +460,36 @@ function renderHeader() {
                     <span class="px-4 text-slate-700 text-[11px]">Loading indicative benchmarks&hellip;</span>
                 </div>
             </div>
-            <div id="toi-ticker-meta" class="hidden lg:flex shrink-0 h-full items-center gap-2 px-3 bg-white border-l border-slate-200 text-[10px] text-slate-700 font-medium whitespace-nowrap z-10">
-                <span id="toi-ticker-time">Delayed / indicative, not a quote</span>
-                <span aria-hidden="true">&bull;</span>
-                <span>Source: <a href="https://metalcharts.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">MetalCharts</a> &amp; <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">ExchangeRate-API</a></span>
-            </div>
+            <button id="toi-ticker-info-btn" type="button" aria-label="Benchmark source and disclaimer" aria-expanded="false" title="Indicative rates disclaimer &amp; source" class="shrink-0 h-full px-2.5 bg-white border-l border-slate-200 text-xs font-black text-slate-700 hover:bg-slate-100 cursor-pointer z-10 flex items-center justify-center">*</button>
         `;
         headerEl.appendChild(tickerDiv);
+
+        const pop = document.createElement('div');
+        pop.id = 'toi-ticker-popover';
+        pop.className = 'hidden absolute right-3 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-xl p-3 text-[11px] text-slate-700 z-50 max-w-xs space-y-1';
+        pop.setAttribute('translate', 'no');
+        pop.innerHTML = `
+            <div class="font-bold text-slate-900">Delayed / indicative, not a quote</div>
+            <div id="toi-ticker-time" class="text-slate-600">Updated: --</div>
+            <div class="text-slate-600">Source: <a href="https://metalcharts.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">MetalCharts</a> &amp; <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">ExchangeRate-API</a></div>
+        `;
+        headerEl.appendChild(pop);
+
+        const infoBtn = document.getElementById('toi-ticker-info-btn');
+        if (infoBtn) {
+            infoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = !pop.classList.contains('hidden');
+                pop.classList.toggle('hidden');
+                infoBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+            document.addEventListener('click', (e) => {
+                if (!pop.classList.contains('hidden') && !pop.contains(e.target) && e.target !== infoBtn) {
+                    pop.classList.add('hidden');
+                    infoBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
     }
 
     initMarketTicker();
