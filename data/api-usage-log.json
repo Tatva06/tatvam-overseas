@@ -14,6 +14,12 @@
       "timestampISO": "2026-12-28T12:45:33.304Z",
       "month": "2026-12",
       "metalChartsHttpStatus": "SKIPPED_NO_KEY"
+    },
+    {
+      "timestampIST": "29 Dec, 05:06 AM IST",
+      "timestampISO": "2026-12-28T23:36:58.881Z",
+      "month": "2026-12",
+      "metalChartsHttpStatus": "SKIPPED_NO_KEY"
     }
   ]
 }
