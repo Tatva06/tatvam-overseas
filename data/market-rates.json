@@ -1,6 +1,6 @@
 {
-  "updatedAtIST": "29 Dec, 05:26 PM IST",
-  "updatedAtISO": "2026-12-29T11:56:27.779Z",
+  "updatedAtIST": "30 Dec, 01:07 AM IST",
+  "updatedAtISO": "2026-12-29T19:37:52.776Z",
   "isWeekend": false,
   "metals": {},
   "forex": {
@@ -8,25 +8,25 @@
       "pair": "USD/INR",
       "price": 93.53,
       "unit": "INR",
-      "changePct": 0.57
+      "changePct": 0
     },
     "GBP": {
       "pair": "GBP/INR",
       "price": 119.47,
       "unit": "INR",
-      "changePct": 0.46
+      "changePct": 0
     },
     "EUR": {
       "pair": "EUR/INR",
       "price": 99.87,
       "unit": "INR",
-      "changePct": 0.38
+      "changePct": 0
     },
     "AED": {
       "pair": "AED/INR",
       "price": 25.47,
       "unit": "INR",
-      "changePct": 0.59
+      "changePct": 0
     }
   }
 }
