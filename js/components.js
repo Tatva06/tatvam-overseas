@@ -596,7 +596,7 @@ function renderFooter() {
                         <div class="flex flex-wrap items-center gap-3 text-xs">
                             <a href="https://www.indiamart.com/tatvam-overseas-inc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">IndiaMART</a>
                             <span class="text-slate-600" aria-hidden="true">&middot;</span>
-                            <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">Instagram</a>
+                            <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
                         </div>
                     </div>
                 </div>
@@ -681,7 +681,7 @@ function renderFooter() {
                     <a href="/privacypolicy" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="/terms" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
                     <a href="/sitemap.xml" class="hover:text-white transition-colors">Sitemap</a>
-                    <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" title="Follow us on Instagram" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" title="Follow us on Instagram" class="hover:text-white transition-colors flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram</a>
                     <a href="https://wa.me/919930301181" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="hover:text-white transition-colors flex items-center gap-1"><i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp</a>
                 </div>
             </div>
