@@ -1964,6 +1964,16 @@ const blogs = [
     excerpt: "Inconel 625 (UNS N06625) vs Inconel 600 (UNS N06600) explained: alloying differences, how to choose by service conditions, and ordering checklist.",
     image: "/assets/images/pool/nickel_alloy.webp",
     content: `<p class="mb-4 text-slate-700">Inconel 625 (UNS N06625) is a nickel-chromium-molybdenum-niobium alloy; Inconel 600 (UNS N06600) is a nickel-chromium alloy. Inconel is a trademark of Special Metals Corporation.</p>${blogCTA()}`
+  },
+  {
+    id: "ss-304-sheet-thickness-options-how-to-choose",
+    title: "SS 304 Sheet Thickness: Options and How to Choose",
+    category: "Buying Guide",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    excerpt: "How to choose the right SS 304 sheet thickness in mm: what thickness changes, a weight table for 4x8 and 5x10 ft sheets, finish and ordering tips.",
+    image: "/assets/images/pool/sheets_2b.webp",
+    content: `<p class="mb-4 text-slate-700">Thicker SS 304 sheet is heavier and stiffer, while thinner sheet is lighter and easier to bend or form. Always specify thickness in mm rather than gauge because gauge standards differ.</p>${blogCTA()}`
   }
 
 ];
