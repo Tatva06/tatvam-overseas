@@ -1974,6 +1974,36 @@ const blogs = [
     excerpt: "How to choose the right SS 304 sheet thickness in mm: what thickness changes, a weight table for 4x8 and 5x10 ft sheets, finish and ordering tips.",
     image: "/assets/images/pool/sheets_2b.webp",
     content: `<p class="mb-4 text-slate-700">Thicker SS 304 sheet is heavier and stiffer, while thinner sheet is lighter and easier to bend or form. Always specify thickness in mm rather than gauge because gauge standards differ.</p>${blogCTA()}`
+  },
+  {
+    id: "stainless-steel-market-notes-for-buyers",
+    title: "Stainless Steel Market Notes for Buyers",
+    category: "Market Trends",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    excerpt: "Dated stainless steel market notes for Indian and export buyers: LME nickel, 304 and 316L trends, Indonesia RKAB quota, DGTR probe and EU CBAM.",
+    image: "/assets/images/pool/sheets_2b.webp",
+    content: `<p class="mb-4 text-slate-700">Dated trade and policy notes for stainless steel buyers in India and export markets, naming every source and date without price forecasts.</p>${blogCTA()}`
+  },
+  {
+    id: "why-stainless-steel-cost-more-in-2026-nickel",
+    title: "Why Stainless Steel Cost More in 2026: Nickel Explained",
+    category: "Market Trends",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    excerpt: "Why stainless steel cost more in 2026: Indonesian nickel ore quotas, 304 coil benchmarks, and what Indian sheet buyers should check on quotes.",
+    image: "/assets/images/pool/sheets_2b.webp",
+    content: `<p class="mb-4 text-slate-700">Tighter Indonesian nickel ore quotas and integrated mill cost structures pushed 304 coil benchmarks higher in 2026, according to SMM's 25 December 2026 review.</p>${blogCTA()}`
+  },
+  {
+    id: "nickel-costly-304-vs-202-what-buyers-should-weigh",
+    title: "Nickel Costly? 304 vs 202: What Buyers Should Weigh",
+    category: "Buying Guide",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    excerpt: "When nickel is costly, should you switch from SS 304 to SS 202? Compare corrosion limits, dry indoor vs kitchen use, PMI testing and MTC checks.",
+    image: "/assets/images/pool/sheets_prod.webp",
+    content: `<p class="mb-4 text-slate-700">Lower nickel makes SS 202 less expensive than SS 304, but it also lowers corrosion resistance. Match the grade to moisture and food-contact requirements and verify with PMI or MTC.</p>${blogCTA()}`
   }
 
 ];
