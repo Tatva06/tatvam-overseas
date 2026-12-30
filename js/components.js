@@ -114,8 +114,9 @@ const SITE_CONFIG = {
     addressWarehouse: 'Kalamboli, Navi Mumbai',
     mapsUrl: 'https://maps.google.com/?q=61+Jamnadas+Building+10th+Khetwadi+Back+Road+Girgaon+Mumbai+400004',
     catalogUrl: '/assets/TatvamOverseasInc_Catalog_2026.pdf',
-    // Business Directory Links
-    indiamart: 'https://www.indiamart.com/tatvam-overseas-inc/'
+    // Business Directory & Social Links
+    indiamart: 'https://www.indiamart.com/tatvam-overseas-inc/',
+    instagram: 'https://www.instagram.com/tatvam_overseasinc/'
 };
 
 // ============================================================================
@@ -592,8 +593,10 @@ function renderFooter() {
                     </div>
                     <div class="pt-3 border-t border-slate-800">
                         <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider block mb-2">Find us on</span>
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <a href="https://www.indiamart.com/tatvam-overseas-inc/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">IndiaMART</a>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <a href="https://www.indiamart.com/tatvam-overseas-inc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">IndiaMART</a>
+                            <span class="text-slate-600" aria-hidden="true">&middot;</span>
+                            <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">Instagram</a>
                         </div>
                     </div>
                 </div>
@@ -678,6 +681,7 @@ function renderFooter() {
                     <a href="/privacypolicy" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="/terms" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
                     <a href="/sitemap.xml" class="hover:text-white transition-colors">Sitemap</a>
+                    <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" title="Follow us on Instagram" class="hover:text-white transition-colors">Instagram</a>
                     <a href="https://wa.me/919930301181" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="hover:text-white transition-colors flex items-center gap-1"><i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp</a>
                 </div>
             </div>
