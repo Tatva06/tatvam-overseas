@@ -112,7 +112,7 @@ const SITE_CONFIG = {
     warehouse: 'Kalamboli, Navi Mumbai', // TODO: full address to be provided
     address: 'SH-5,6, Jamnadas Building, 10th Khetwadi Back Road, Girgaon, Mumbai, Maharashtra 400004',
     addressWarehouse: 'Kalamboli, Navi Mumbai',
-    mapsUrl: 'https://maps.google.com/?q=61+Jamnadas+Building+10th+Khetwadi+Back+Road+Girgaon+Mumbai+400004',
+    mapsUrl: 'https://maps.app.goo.gl/MJkLwgvbQKsHaBox7',
     catalogUrl: '/assets/TatvamOverseasInc_Catalog_2026.pdf',
     // Business Directory & Social Links
     indiamart: 'https://www.indiamart.com/tatvam-overseas-inc/',
@@ -597,6 +597,8 @@ function renderFooter() {
                             <a href="https://www.indiamart.com/tatvam-overseas-inc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">IndiaMART</a>
                             <span class="text-slate-600" aria-hidden="true">&middot;</span>
                             <a href="https://www.instagram.com/tatvam_overseasinc/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
+                            <span class="text-slate-600" aria-hidden="true">&middot;</span>
+                            <a href="https://maps.app.goo.gl/MJkLwgvbQKsHaBox7" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">Google Maps</a>
                         </div>
                     </div>
                 </div>
