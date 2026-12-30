@@ -27,6 +27,8 @@
 - [SS Pipe Weight per Metre: Formula & Chart (304, 202)](https://www.tatvamoverseasinc.com/blog/ss-pipe-weight-per-metre-formula-chart-304-202): Theoretical pipe kg/m formula, worked examples, and chart for 25 mm to 89 mm OD pipes in SS 304 and SS 202.
 - [Welded vs Seamless Stainless Pipe: Which to Choose](https://www.tatvamoverseasinc.com/blog/welded-vs-seamless-stainless-steel-pipe-which-to-choose): Explains welded vs seamless construction under ASTM A312 and how specifications determine pipe selection.
 - [Inconel 625 vs Inconel 600: Differences & Uses](https://www.tatvamoverseasinc.com/blog/inconel-625-vs-inconel-600-differences-uses): Compares Inconel 625 (UNS N06625) and Inconel 600 (UNS N06600) alloying elements, service selection, and ordering details.
+- [SS 304 Sheet Thickness: Options and How to Choose](https://www.tatvamoverseasinc.com/blog/ss-304-sheet-thickness-options-how-to-choose): Guide to choosing SS 304 sheet thickness in mm, theoretical weights for 4x8 and 5x10 ft sheets (0.5 to 5.0 mm), finish compatibility, and quote checklist.
+- [SS 304 Sheet Thickness Kaise Chunein (Hinglish)](https://www.tatvamoverseasinc.com/hi/ss-304-sheet-thickness-kaise-chunein): Hinglish buyer guide on choosing SS 304 sheet thickness in mm, weight examples, and quote checklist.
 
 ## Export Destination Hubs
 - [UAE Export Hub](https://www.tatvamoverseasinc.com/export/uae)
