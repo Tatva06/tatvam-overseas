@@ -87,3 +87,23 @@ Microsoft Clarity provides heatmap visualization, session recording, and click a
 - HTML files reference minified assets (`/css/style.min.css?v=20261208` and `/js/*.min.js?v=20261208`).
 - Whenever updating `css/style.css` or `js/*.js`, regenerate the `.min.*` files using `npx --yes esbuild <file> --minify --outfile=<min-file>` (no dev dependencies added to `package.json`) and bump the `?v=YYYYMMDD` query string in HTML files so browsers fetch the updated asset immediately.
 - Original unoptimized images are archived in `src-images/` (excluded from Vercel deployment via `.vercelignore`).
+
+---
+
+## Weekly SEO & Technical Health Check (`scripts/health-check.js`)
+
+Automated via `.github/workflows/health-check.yml` every Monday at `03:00 UTC` (and manually via `workflow_dispatch`). Uses Node.js built-ins only.
+
+### Run Locally
+```bash
+node scripts/health-check.js https://www.tatvamoverseasinc.com
+```
+
+### How to Read Results
+- Every check prints `PASS: ...` or `FAIL: ...`.
+- The script exits with code `0` when all checks pass and `1` on any `FAIL` (which triggers GitHub's default workflow failure email to the repository owner and uploads `health-check-report.txt` as an artifact).
+- It checks live sitemap URLs for HTTP `200` (no redirects), `noindex`, self-referencing canonicals, title/description lengths and duplicates, single `H1`, valid JSON-LD and `FAQPage` parity, `<img>` `alt`/`width`/`height`, broken/relative/`.html` internal links, orphan HTML files, and `200` status on `/market-notes` external source links.
+
+### Search Console Monitoring Thresholds
+- **Ignore noise:** Do not act on fluctuations under **5 clicks** or on pages with fewer than **100 impressions**.
+- **Investigate:** Investigate drops of **30% or more over 28 days** on pages with **100 or more impressions** (check indexing, canonicals, SERP competition, and technical health first).

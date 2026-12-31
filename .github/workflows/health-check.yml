@@ -1,0 +1,31 @@
+name: Weekly SEO & Health Check
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Every Monday at 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run health check against live site
+        run: |
+          node scripts/health-check.js https://www.tatvamoverseasinc.com | tee health-check-report.txt
+        shell: bash
+
+      - name: Upload health check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-check-report
+          path: health-check-report.txt
+          retention-days: 30
